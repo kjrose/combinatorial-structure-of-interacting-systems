@@ -1,35 +1,38 @@
 # Combinatorial Structure of Interacting Systems
 
-A public mathematical research programme maintained by Kelly J. Rose.
+An independent mathematical research programme by Kelly J. Rose.
 
-## Research question
+This research programme investigates the relationship between the combinatorial structure of interacting systems and their observable behaviour, with particular emphasis on identifiability, resilience, redundancy, flexibility and discovery.
 
-What can we infer about the behaviour, redundancy, fragility, adaptability and discovery potential of an interacting system from its observed structure? Which features are identifiable from aggregate flows, and which require additional combinatorial or mechanistic information?
+Motivated by problems in mesoeconomics and ecological network theory, the aim is to establish mathematical results that hold independently of the particular domain in which a system is realised.
 
-The programme begins with production systems and mesoeconomics, but aims for results that also apply to ecological networks when their assumptions are satisfied. Economic and ecological interpretations must specify their mechanisms; a transfer of material or value alone does not establish a dependency. Thermodynamic generalisation is deferred.
+An initial focus is on **negative results**: establishing what cannot be inferred from commonly used structural and information-theoretic measures, and identifying the additional information necessary to overcome these limitations.
 
-## Start here
+## Research areas
 
-Our initial emphasis is **negative results**: short, rigorous counterexamples and impossibility statements that establish what popular measures cannot identify. This is not an argument against the empirical usefulness of those measures; it is a way to delimit their mathematical applicability and avoid pursuing dead ends.
+- [Foundations](foundations/README.md) — mathematical models, observation maps and identifiability.
+- [Negative results](negative-results/README.md) — impossibility results, counterexamples and limitations of structural invariants.
+- [Production clutters](production-clutters/README.md) — combinatorial representations of production alternatives, substitution and redundancy.
+- [Economic discovery](economic-discovery/README.md) — feasible transformations, generalised arbitrage and the adjacent possible.
+- [Ecological networks](ecological-networks/README.md) — structural and information-theoretic properties of ecological systems.
 
-- [Negative results](negative-results/README.md): research notes and candidate problems.
-- [Foundations](foundations/README.md): definitions, models and assumptions.
-- [Production clutters](production-clutters/README.md): alternative feasible combinations of inputs and outputs.
-- [Economic discovery](economic-discovery/README.md): feasible transformations, arbitrage and the adjacent possible.
-- [Ecological networks](ecological-networks/README.md): interpretation of structural results in ecological systems.
-- [Experiments](experiments/README.md): executable counterexamples and computational investigations.
-- [Conjectures](conjectures/README.md): public register of open, refuted and resolved questions.
-- [References](references/README.md): literature and source bibliography.
-- [Research log](research-log/README.md): dated decisions, revisions and limitations.
+## Research notes
 
-## Publication and verification
+| Note | Status |
+|---|---|
+| [NR-001 — Why average mutual information cannot determine cascade loss](negative-results/NR-001-ami-and-cascade-loss/README.md) | Working draft |
 
-Each note will have a stable identifier, a precise question, definitions, assumptions, a result or counterexample, proof, limitations, references, and provenance. Markdown is the readable working source; LaTeX, PDF and executable verification will accompany notes as they mature. Record inputs, scripts, runtime requirements and expected output for computational claims.
+See the [negative-results index](negative-results/README.md) for the wider research agenda.
 
-Status labels: **candidate** (not yet established), **working draft** (written and subject to review), **checked** (specified proof and/or computation independently checked), **released** (versioned publication). No priority or peer-review claim is implied. Corrections are tracked in Git; substantive revisions should be described in the research log. Formal releases and archival DOIs may follow after review.
+## Open research
 
-AI-assisted work must be identified and mathematically verified; generated reports are inputs to research, not substitutes for proof. Suggestions, corrections and counterexamples are welcome via issues.
+- [Conjectures](conjectures/README.md) — open questions, refuted conjectures and resolved problems.
+- [Experiments](experiments/README.md) — reproducible calculations and computational counterexamples.
+- [References](references/README.md) — shared literature and research provenance.
+- [Research log](research-log/README.md) — development of the programme, revisions and publication conventions.
 
-## Citation and reuse
+Mathematical claims are stated with their assumptions, proofs or counterexamples, and limitations. Computational results are accompanied by reproducible verification where applicable. Corrections, alternative proofs and counterexamples are welcome through GitHub issues.
 
-Cite a specific note and its revision (commit or tagged release), rather than an unversioned claim. Public access does not establish a reuse license; a formal licensing policy is pending.
+## Citation
+
+Please cite the individual research note and its specific revision or tagged release. Formal licensing is pending.
