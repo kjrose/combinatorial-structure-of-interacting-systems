@@ -10,6 +10,20 @@ This programme began with an attempt to understand organisation and resilience t
 
 The guide is a suggested reading order, not a publication chronology or a list of prerequisites. For planned investigations rather than existing reading, see the [research programme roadmap](ROADMAP.md).
 
+## How I ended up back here
+
+When I finished my master's in mathematical biology, this was more or less where I expected my research to go. My background was in combinatorics and optimisation, and I had been working with people in the complexity group at Perimeter Institute on questions about economic systems. I was particularly interested in what the mathematics of ecological and other interacting systems might tell us about the structure of an economy.
+
+Then life had other plans. I stepped away from academic research, built a technology business and raised a family. It turns out that a degree in optimisation does not actually help you fit more than 24 hours into a day.
+
+I never really put the mathematics down. I kept coming back to the questions privately over the years, working through bits of them whenever I had the opportunity, and accumulating rather more ideas than finished papers. Running a business in the intervening years has also made some of the original questions considerably less abstract. There is a rather important difference between knowing which suppliers you are currently using and knowing which suppliers you *could* use when one of them disappears.
+
+I am finally at a point where I have the time, tools and resources to start laying this work out properly. Some of the ideas I was pursuing back then have survived rather better than others. In fact, one of the first things I wanted to do was to go back and work out precisely why some of them did not work. That is how the negative-results series came about.
+
+What interests me is not vindicating my younger self, but finding out where these questions actually lead. I would be delighted if this work started a few conversations with people investigating related problems. And if you know of a paper I should have read twenty years ago, I would genuinely like to hear about it.
+
+— Kelly J. Rose
+
 ## If you have only a little time
 
 1. Read the [four-note synthesis](negative-results/NR-001-004-review.md) for the original question, the counterexamples and what survives.
