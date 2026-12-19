@@ -241,6 +241,8 @@ Another useful consequence concerns empirical studies. If a model includes AMI, 
 
 It is important not to overstate the conclusion. Across systems whose margins vary, the measures may vary in more than one coordinate. Boundary-specific subtotals, node-specific quantities, individual link contributions, spectra, support and path statistics are not included in Proposition 1. Nor does the result establish that AMI, ascendency or overhead have no predictive value within a specified system class. It establishes that the listed whole-table indices do not independently resolve ambiguity once the accounting constraints are known.
 
+These comparisons fix the identities and marginal totals of the units. In practical input-output and ecological networks, deciding which units to observe is itself a modelling choice. The first table has two pairs of identical row and column profiles, so it admits a particularly natural coarsening. The second does not share that block structure. This gives a direct next question: can the measures themselves be compared across a change of classification, even when underlying exchange patterns are not changed? [NR-003](../NR-003-classification-dependence/README.md) investigates precisely this point.
+
 ## 7. Open questions
 
 We began by asking whether a collection of measures could retain more of the structure of an economy than AMI alone. The answer suggests several directions which are more likely to be fruitful than constructing another transformation of AMI.
@@ -248,10 +250,16 @@ We began by asking whether a collection of measures could retain more of the str
 - Which additional observations distinguish systems in the same fixed-margin, fixed-AMI level set? The counterexample suggests beginning with the singular spectrum, the overlap of input and output profiles, and weighted patterns of connectivity.
 - Can the additional structural coordinates be derived from a particular model of shock propagation or adjustment, rather than chosen solely because they vary independently of AMI?
 - When the margins vary over time, can a decomposition separate changes in scale, marginal diversity and endpoint dependence from changes in the arrangement of exchanges?
-- Is there a principled way to compare systems at different resolutions and classifications? The dependence of entropy-based measures on aggregation will be investigated separately in NR-003.
+- Is there a principled way to compare systems at different resolutions and classifications? The dependence of entropy-based measures on aggregation is investigated separately in [NR-003](../NR-003-classification-dependence/README.md).
 - What can be learned about genuine replacement capacity from information contained in realised flows, and what requires independent observations of feasible production techniques?
 
 The intent is not to discard information theory, but to determine precisely which information is being measured. A richer description of the organisation of interacting systems must look beyond names given to transformations of the same scalar.
+
+### Open questions from different fields
+
+- **Combinatorics and algebra.** For integer matrices with fixed row and column sums and a prescribed multiset of entries, characterise the attainable ranks, spectral properties and support connectivity. The two NR-002 matrices constitute one nontrivial fibre. How broad can these ranges be as dimensions grow? Do particular regularity or sparsity restrictions force structural equivalence? This is an algebraic and combinatorial question about realizations of a histogram-and-margins constraint.
+- **Optimisation and complexity.** Fix integer margins and cell-value multiplicities. Decide whether there exists a table realising them with rank at most k, or with a connected strong-flow graph for a prescribed threshold. Determine complexity or tractable subclasses and possible parameterisations. Unlike minimising coupling entropy, this formulation fixes the histogram and therefore the entropy; it asks about structural degrees of freedom remaining after information is fixed. Related matrix-realisation and graph-realisation problems must be surveyed before making a novelty claim.
+- **Geometry and dynamics.** The local dimension of a regular constant-AMI fibre is known, but how are its strata organised when support constraints are imposed? Can one move continuously within a fibre between systems with dramatically different relaxation rates or dependency responses? For balanced stochastic tables, obtain extremal mixing or contraction bounds conditional on fixed margins and I, stating what class of chains and what notion of mixing is used. This separates geometric feasibility from dynamical interpretation.
 
 ## Reproduce the example
 
