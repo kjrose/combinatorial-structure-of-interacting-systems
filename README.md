@@ -10,7 +10,7 @@ An initial focus is on **negative results**: establishing what cannot be inferre
 
 The motivating distinction is between growth (the magnitude of realised flows), organisation (the arrangement of exchanges), and response (what the system can do when its conditions change). The first three notes investigate whether flow information can identify response, whether the standard measures provide independent information, and whether that information is comparable across classifications. Their positive conclusions point toward identity-preserving, structurally independent and resolution-aware observations. NR-004 goes further: even complete realised flows do not necessarily identify production alternatives. Sharp capacity-response bounds make this distinction quantitative and lead toward production clutters. R-003 constructs these clutters within the priced production model at sufficiently low targets and proves sharp resilience and reliability bounds from incomplete intervention data.
 
-The [research programme roadmap](ROADMAP.md) sets out the next negative results, the constructive production-clutter programme, and the thermodynamic, financial-mathematical and game-theoretic research directions.
+The [research programme roadmap](ROADMAP.md) sets out the next negative results, the constructive production-clutter programme, and the thermodynamic, financial-mathematical, game-theoretic and economic trophic-structure research directions.
 
 ## Research areas
 
@@ -56,6 +56,7 @@ The course notes are background material, not research-priority claims. Research
 | [R-001 — Mutual information as the value of a signal in log-optimal allocation](results/R-001-information-and-log-growth/README.md) | Working draft |
 | [R-002 — Mutual information as correlation free energy](results/R-002-correlation-free-energy/README.md) | Working draft |
 | [R-003 — Production clutters: sharp resilience bounds and identification by intervention](results/R-003-production-clutter-resilience/README.md) | Working draft |
+| [R-004 — Dual trophic structure in input–output networks](results/R-004-dual-trophic-structure/README.md) | Research prospectus; historical observation to replicate |
 
 Read the [four-note working synthesis](negative-results/NR-001-004-review.md) for the narrative, surviving results and constructive next direction; the [first three-note review](negative-results/NR-001-003-review.md) is retained.
 
