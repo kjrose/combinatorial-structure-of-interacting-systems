@@ -16,6 +16,26 @@ An initial focus is on **negative results**: establishing what cannot be inferre
 - [Economic discovery](economic-discovery/README.md) — feasible transformations, generalised arbitrage and the adjacent possible.
 - [Ecological networks](ecological-networks/README.md) — structural and information-theoretic properties of ecological systems.
 
+## Research note structure
+
+The purpose of a research note is to communicate a line of mathematical thought, not merely a result. It should leave the reader understanding why the question was worth asking, where the proposed approach succeeds or fails, and what remains worth pursuing.
+
+Each paper and substantive research note follows the same progression:
+
+**Motivation → Hypothesis → Formalization → Counterexample → Explanation of failure → Surviving results → Open questions**
+
+1. **Motivation:** Begin with the phenomenon or structural intuition that makes the problem interesting. Explain why a reasonable researcher might pursue the proposed idea.
+2. **Hypothesis:** State precisely what is being investigated and distinguish the intended claim from stronger claims not being made.
+3. **Formalization:** Introduce only the mathematical objects, assumptions and definitions required to study that question. Explain why the model is appropriate.
+4. **Counterexample:** Develop the construction or decisive test from the hypothesis. Show what is held fixed, what changes and why the comparison matters. For a positive result, present the theorem and examine its limiting cases instead of manufacturing a counterexample.
+5. **Explanation of failure:** Identify the structural mechanism behind failure or the boundary of the positive result. A calculation alone is not an explanation.
+6. **Surviving results:** State what remains valid, including restricted theorems, useful invariants, and the precise scope of any negative result.
+7. **Open questions:** Identify specific next steps that follow from the argument, distinguishing proved results from conjectures.
+
+Rigour and intuition are complementary. The narrative should make the mathematics natural, and the mathematics should make the intuition testable. Negative results are valuable when they clarify which information or assumptions were missing and suggest a more fruitful approach.
+
+The README should introduce the argument in a readable form; substantive papers should also have a self-contained LaTeX source, a compiled PDF when available, and reproducible verification where applicable. [NR-001](negative-results/NR-001-ami-and-cascade-loss/README.md) is the first example of this convention.
+
 ## Research notes
 
 | Note | Status |
