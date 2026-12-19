@@ -10,4 +10,9 @@ This directory develops common mathematical language for interacting systems, in
 
 A central proof pattern is to construct two admissible systems with identical observations but distinct target properties. Their difference identifies information absent from the observations.
 
-**Status:** foundational definitions and prior literature to be consolidated.
+## Foundational notes
+
+- [FND-001 — Observation maps, identifiability, and sharp response bounds](FND-001-identifiability/README.md) — exact factorisation, identified sets, minimax scalar recovery, noisy observations and intervention design. Working draft with LaTeX source and reproducible finite examples.
+- [NR-001 through NR-004 synthesis](../negative-results/NR-001-004-review.md) — how the observation-fibre framework applies to the first four results.
+
+**Status:** FND-001 is a working draft for author review; the language and relevant prior literature will be developed as subsequent models require.
