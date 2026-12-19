@@ -6,16 +6,17 @@ This is a living agenda, not a list of established or claimed new results. The p
 
 ## 1. Observability and negative results
 
-The first three working notes establish a progression from a particular statistic to broader questions about what observations can identify. See the [collective review](negative-results/NR-001-003-review.md).
+The first four working notes establish a progression from a particular statistic to broader questions about what observations can identify, culminating in feasible production alternatives. See the [four-note synthesis](negative-results/NR-001-004-review.md) and the [foundational identifiability note FND-001](foundations/FND-001-identifiability/README.md).
 
 | Note | Question | Status |
 |---|---|---|
 | NR-001 | Can endpoint AMI determine cascade response? | Working draft |
 | NR-002 | Do the usual ecological flow measures add independent structural information? | Working draft |
 | NR-003 | Are those measures invariant under classification or refinement? | Working draft |
-| NR-004 | Even given the realised input-output matrix, can we infer production flexibility? | Next draft; proposed construction |
+| [NR-004](negative-results/NR-004-production-flexibility/README.md) | Even given the realised input-output matrix, can we infer production flexibility? | Working draft |
+| [FND-001](foundations/FND-001-identifiability/README.md) | How do observation fibres, sharp bounds and further data quantify identifiability? | Working draft |
 
-For NR-004, compare a producer with n inputs under the fixed-complement and perfect-substitute technologies $f_A(x)=\min_i x_i$ and $f_B(x)=\sum_i x_i/n$. With all input capacities equal to one, both attain output one at the same realised input vector. Loss of one input eliminates output in the first and reduces it by only $1/n$ in the second. The note should state the observation and intervention model; the example is a limitation of inference from realised transactions, not a claim against input-output analysis or a claim to originality for these production functions.
+For NR-004, compare a producer with n inputs under the fixed-complement and perfect-substitute technologies $f_A(x)=\min_i x_i$ and $f_B(x)=\sum_i x_i/n$. With all input capacities equal to one, both attain output one at the same realised input vector. Loss of one input eliminates output in the first and reduces it by only $1/n$ in the second. NR-004 states the observation and intervention model, derives sharp response intervals for one priced observation and finite-data production envelopes, and shows why all-active observations leave positive-output viability after a supplier loss unidentified; the example is a limitation of inference from realised transactions, not a claim against input-output analysis or a claim to originality for these production functions.
 
 Further candidate notes, subject to precise constructions and literature review: limits of supplier diversity as a resilience proxy, limits of arbitrage indicators as measures of transformational opportunity, odd-cycle production interactions, identifiability of the adjacent possible, and dependence of production-plan ensembles on how plans are enumerated. Do not assign permanent note numbers before the arguments are developed.
 
@@ -91,7 +92,7 @@ Combine this with [economic discovery](economic-discovery/README.md): the distin
 
 ## 6. Research sequence and standards
 
-1. Draft NR-004, review the first four notes together, and begin formalizing production clutters.
+1. **Draft-stage milestone:** NR-004 and FND-001 have working drafts, exact example checks and a four-note synthesis. Review them independently and begin formalizing production clutters, with target-specific blockers and the cost of identifying minimal feasible supplier sets.
 2. Develop the thermodynamic and financial benchmark/counterexample notes in parallel as distinct questions. They need not wait for the full constructive programme; reserve permanent numbering and publication status until the mathematical content is clear.
 3. Build model-specific positive results for dynamics, value and discovery, with counterexamples testing the assumptions and reproducible calculations as appropriate.
 4. Conduct targeted prior-art reviews (information-theoretic prediction, stochastic thermodynamics and feedback, log-optimal portfolios and information, no-arbitrage and gauge formulations, network games, production technologies and hypergraph realization) before making claims about novelty or asserting that a question is open in the literature.
