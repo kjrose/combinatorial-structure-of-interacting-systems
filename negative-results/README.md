@@ -7,7 +7,7 @@ This series records precise limitations: two admissible systems may have the sam
 | ID | Topic | Status |
 |---|---|---|
 | NR-001 | [Why average mutual information cannot determine cascade loss](NR-001-ami-and-cascade-loss/README.md) | Working draft |
-| NR-002 | Dimensional collapse of ecological flow measures | Candidate |
+| NR-002 | [Dimensional collapse of ecological flow measures](NR-002-dimensional-collapse/README.md) | Working draft |
 | NR-003 | Dependence on classification and aggregation | Candidate |
 | NR-004 | Non-identifiability of production flexibility from IO tables | Candidate |
 | NR-005 | Limits of supplier diversity as a resilience metric | Candidate |
