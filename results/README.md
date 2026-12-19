@@ -16,8 +16,9 @@ Working-draft status is not a priority claim or a peer-review designation.
 |---|---|---|
 | [R-001](R-001-information-and-log-growth/README.md) | Mutual information as the value of a signal in log-optimal allocation | Classical Kelly benchmark; exact constrained-menu decomposition, convex-menu bound and nonconvex comparison. Working draft. |
 | [R-002](R-002-correlation-free-energy/README.md) | Mutual information as correlation free energy | Classical Gibbs and correlation/measurement identities; interaction correction and separation from time-reversal asymmetry. Working draft. |
+| [R-003](R-003-production-clutter-resilience/README.md) | Production clutters: sharp resilience bounds and identification by intervention | Exact binary intervention envelopes, priced-observation realisation, query certificates and KL-robust reliability. Working draft. |
 
-The two notes reflect motivations in the author's earlier mesoeconomic work. Their established mathematical antecedents are cited; no priority or novelty is asserted for those established identities.
+The first two notes reflect motivations in the author's earlier mesoeconomic work. Their established mathematical antecedents are cited; no priority or novelty is asserted for those established identities.
 
 ## Positive results already in the negative-result and foundations notes
 
@@ -27,6 +28,6 @@ The two notes reflect motivations in the author's earlier mesoeconomic work. The
 - [NR-004](../negative-results/NR-004-production-flexibility/README.md): sharp feasible-response envelopes under explicit production assumptions, and minimal feasible supplier sets and their blockers.
 - [FND-001](../foundations/FND-001-identifiability/README.md): exact factorisation and scalar minimax recovery bounds; measurement refinement and experiment-selection principles.
 
-The next constructive research strands are production clutters and feasible-transformations dynamics. Their needed background appears in [Course notes](../course-notes/README.md), beginning with [CN-001](../course-notes/CN-001-clutters-and-blockers/README.md). The [roadmap](../ROADMAP.md) retains the longer-term thermodynamic, financial, gauge-theoretic and game-theoretic programme.
+R-003 begins the constructive production-clutter strand, connecting NR-004 and FND-001 to finite experiment design and robust reliability. Further work on higher targets, coupled producers, and feasible-transformations dynamics follows. Their needed background appears in [Course notes](../course-notes/README.md), beginning with [CN-001](../course-notes/CN-001-clutters-and-blockers/README.md). The [roadmap](../ROADMAP.md) retains the longer-term thermodynamic, financial, gauge-theoretic and game-theoretic programme.
 
 Each positive result has Markdown and self-contained LaTeX source, together with numerical checks where applicable. Run XeLaTeX twice in the relevant directory to generate the corresponding PDF. Claims about new mathematics should be made only after appropriate prior-art and author review.
