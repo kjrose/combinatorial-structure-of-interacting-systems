@@ -137,6 +137,8 @@ $$
 
 The cycle counts can be recovered recursively from $b_1,\ldots,b_n$, since $k a_k=b_k-\sum_{d\mid k, d<k}d a_d$. Consequently the distribution of losses under uniformly random initial removal is determined by the trace profile, with probability $d a_d/n$ of losing the fraction $d/n$. This is a statement about permutation networks under the specified failure rule, not about arbitrary weighted networks.
 
+The difference between AMI and the trace is that one discards the identity of the endpoint whereas the other asks whether the endpoint is the origin itself. Thus the result gives a positive prescription: seek observations which preserve a feature of the network that the target actually depends on. But before introducing additional quantities, it is worth asking whether the other information-theoretic indices already used in ecological network analysis provide this missing information or merely transform the same underlying scalar. This is the question of [NR-002](../NR-002-dimensional-collapse/README.md).
+
 ## 7. Open questions
 
 The purpose of this investigation was to find a measure which retains enough information about the structure of exchanges to provide insight into propagation. Rather than abandon the original intuition, the counterexample suggests that we should examine structures and measures which retain the identity of the units through which a disturbance can travel.
@@ -147,6 +149,14 @@ The purpose of this investigation was to find a measure which retains enough inf
 - Can a comparable ambiguity result for cascade loss be established with strictly positive flows and a realistic graded or substitutable-input dependency rule? The positive-flow extension above addresses return probabilities only.
 
 An economic interpretation requires essential inputs; an ecological interpretation requires a comparably explicit dependence mechanism, such as obligate support lost when a partner disappears. A measured transfer alone establishes neither. The argument concerns internal flows and does not analyse every convention for boundary inputs or exports.
+
+### Open questions from different fields
+
+The following are questions suggested by the obstruction, not claims that no related results are known.
+
+- **Number theory and arithmetic reconstruction.** The return-count sequence is a divisor-sum transform of the cycle counts. Knowing b₁,…,bₙ yields exact inversion. With n known but only an admissible subset of the b_k observable, what collections of exponents distinguish all possible loop-free cycle multisets? What is the minimum number or total cost of such observations, and how stable is the reconstruction to bounded measurement error? This is a finite constrained arithmetic inverse problem, not an assertion that Möbius inversion itself is open.
+- **Complexity theory and query models.** Suppose a permutation network is hidden, n is known, and querying a vertex reveals its successor. How many deterministic or randomised queries are necessary to approximate the distribution of single-unit cascade losses, or to distinguish networks whose maximum cascade losses are separated by a specified fraction? The goal is to compare indirect global statistics with the cost of acquiring identity-preserving local data. The precise oracle and error model must be stated.
+- **Dynamical systems.** NR-001's positive-flow extension preserves the AMI profile yet changes the return law. For a specified threshold or graded dependency rule, can strongly mixing positive-flow systems with common stationary distribution and endpoint AMI profiles exhibit substantially different operational cascades? Conversely, what additional return, hitting-time or reachability observables yield stability bounds? This asks for a new response model, not an extension already proved in NR-001.
 
 ## Reproduce the example
 
