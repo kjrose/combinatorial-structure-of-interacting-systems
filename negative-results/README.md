@@ -9,7 +9,7 @@ This series records precise limitations: two admissible systems may have the sam
 | NR-001 | [Why average mutual information cannot determine cascade loss](NR-001-ami-and-cascade-loss/README.md) | Working draft |
 | NR-002 | [Dimensional collapse of ecological flow measures](NR-002-dimensional-collapse/README.md) | Working draft |
 | NR-003 | [Classification dependence of ecological flow measures](NR-003-classification-dependence/README.md) | Working draft |
-| NR-004 | Non-identifiability of production flexibility from IO tables | Candidate |
+| NR-004 | [Non-identifiability of production flexibility from input-output tables](NR-004-production-flexibility/README.md) | Working draft |
 | NR-005 | Limits of supplier diversity as a resilience metric | Candidate |
 | NR-006 | Limits of gauge-theoretic arbitrage models | Candidate |
 | NR-007 | Odd-cycle and global-redundancy counterexamples | Candidate |
@@ -18,9 +18,9 @@ This series records precise limitations: two admissible systems may have the sam
 
 The candidate list is a research queue, not a list of established theorems. Each candidate needs a carefully delimited statement, proof or counterexample, and literature review before publication.
 
-## The first three notes
+## The first four notes
 
-The initial sequence tests three successive assumptions about the information available from realised flows: whether AMI determines propagation (NR-001), whether additional whole-table measures supply independent structure (NR-002), and whether those measures survive a change in classification (NR-003). Each identifies an obstruction and a corresponding positive direction. See the [three-note working review and cross-field research questions](NR-001-003-review.md).
+The initial sequence tests three successive assumptions about the information available from realised flows: whether AMI determines propagation (NR-001), whether additional whole-table measures supply independent structure (NR-002), and whether those measures survive a change in classification (NR-003). NR-004 then asks whether complete realised transactions, even with priced cost-minimising observations, identify feasible production under intervention. Each identifies an obstruction and a corresponding positive direction. See the [four-note synthesis](NR-001-004-review.md), the [original three-note review](NR-001-003-review.md), and the foundational [observation-map and response-bounds note](../foundations/FND-001-identifiability/README.md).
 
 ## Note convention
 
