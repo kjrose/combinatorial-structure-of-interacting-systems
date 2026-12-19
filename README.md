@@ -41,6 +41,7 @@ The README should introduce the argument in a readable form; substantive papers 
 | Note | Status |
 |---|---|
 | [NR-001 — Why average mutual information cannot determine cascade loss](negative-results/NR-001-ami-and-cascade-loss/README.md) | Working draft |
+| [NR-002 — Dimensional collapse of ecological flow measures](negative-results/NR-002-dimensional-collapse/README.md) | Working draft |
 
 See the [negative-results index](negative-results/README.md) for the wider research agenda.
 
