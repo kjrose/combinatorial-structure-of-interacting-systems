@@ -8,6 +8,8 @@ Motivated by problems in mesoeconomics and ecological network theory, the aim is
 
 An initial focus is on **negative results**: establishing what cannot be inferred from commonly used structural and information-theoretic measures, and identifying the additional information necessary to overcome these limitations.
 
+The motivating distinction is between growth (the magnitude of realised flows), organisation (the arrangement of exchanges), and response (what the system can do when its conditions change). The first three notes investigate whether flow information can identify response, whether the standard measures provide independent information, and whether that information is comparable across classifications. Their positive conclusions point toward identity-preserving, structurally independent and resolution-aware observations.
+
 ## Research areas
 
 - [Foundations](foundations/README.md) — mathematical models, observation maps and identifiability.
@@ -30,7 +32,7 @@ Each paper and substantive research note follows the same progression:
 4. **Counterexample:** Develop the construction or decisive test from the hypothesis. Show what is held fixed, what changes and why the comparison matters. For a positive result, present the theorem and examine its limiting cases instead of manufacturing a counterexample.
 5. **Explanation of failure:** Identify the structural mechanism behind failure or the boundary of the positive result. A calculation alone is not an explanation.
 6. **Surviving results:** State what remains valid, including restricted theorems, useful invariants, and the precise scope of any negative result.
-7. **Open questions:** Identify specific next steps that follow from the argument, distinguishing proved results from conjectures.
+7. **Open questions:** Identify specific next steps that follow from the argument, distinguishing proved results from conjectures. Where the construction suggests a substantive mathematical question in another field, include an **Open questions from different fields** subsection; distinguish research directions from verified open problems.
 
 Rigour and intuition are complementary. The narrative should make the mathematics natural, and the mathematics should make the intuition testable. Negative results are valuable when they clarify which information or assumptions were missing and suggest a more fruitful approach.
 
@@ -42,6 +44,9 @@ The README should introduce the argument in a readable form; substantive papers 
 |---|---|
 | [NR-001 — Why average mutual information cannot determine cascade loss](negative-results/NR-001-ami-and-cascade-loss/README.md) | Working draft |
 | [NR-002 — Dimensional collapse of ecological flow measures](negative-results/NR-002-dimensional-collapse/README.md) | Working draft |
+| [NR-003 — Classification dependence of ecological flow measures](negative-results/NR-003-classification-dependence/README.md) | Working draft |
+
+Read the [working review of NR-001 through NR-003](negative-results/NR-001-003-review.md) for the narrative, surviving results and cross-disciplinary directions.
 
 See the [negative-results index](negative-results/README.md) for the wider research agenda.
 
