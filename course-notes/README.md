@@ -1,0 +1,30 @@
+# Course notes and mathematical background
+
+This is a companion reading series for the research programme, written in a course-note style rather than as research papers. The purpose is to refresh the standard mathematics needed to understand the notes, including definitions, theorems with hypotheses and proofs where helpful, worked examples, notation, exercises and solutions. Familiarity with basic discrete mathematics and probability is helpful; specialist background in every area is not assumed.
+
+Established results, explanatory derivations and research-specific applications are distinguished. The research papers should link to the relevant background for unfamiliar terms and named results rather than expecting readers to reconstruct them from a citation alone. These notes are not presented as new research or a replacement for standard textbooks.
+
+## Reading sequence
+
+| Note | Contents | Related research | Status |
+|---|---|---|---|
+| [CN-001 — Clutters, blockers, and minimum failure sets](CN-001-clutters-and-blockers/README.md) | Antichains, blockers and their involution, monotone Boolean functions, Edmonds–Fulkerson bottleneck duality, deletion and contraction, packing/covering LPs, Kőnig's theorem, odd cycles, reliability, exercises | [NR-004](../negative-results/NR-004-production-flexibility/README.md), [production clutters](../production-clutters/README.md) | Working teaching note |
+| CN-002 — Probability, entropy and information | Entropy identities, KL divergence, chain rules, information processing, normalization and log prediction | NR-001–003, R-001 | Planned |
+| CN-003 — Convexity, linear programmes and production possibilities | Convex cones, supporting planes, duality, transportation polytopes and production envelopes | NR-002, NR-004 | Planned |
+| CN-004 — Markov chains and network dynamics | Stationarity, return times, lumpability, spectral relaxation and time reversal | NR-001, NR-003, R-002 | Planned |
+| CN-005 — Mathematical finance and information thermodynamics | Log-optimal contingent allocation, value of information, Gibbs distributions, free energy and entropy production; state functions versus process quantities | [R-001](../results/R-001-information-and-log-growth/README.md), [R-002](../results/R-002-correlation-free-energy/README.md) | Planned |
+
+The numbering is an ordering of background topics, not a required prerequisite order or a promise that every topic will become a separate paper. Develop additional notes only when the research needs them. Readers interested in the positive log-growth and free-energy benchmarks may start directly with R-001 and R-002, whose core derivations are self-contained.
+
+## Reading and building
+
+Each available note has a readable Markdown version and a self-contained LaTeX source. For a compiled PDF, enter the individual note directory and run the following twice with a standard TeX Live installation (XeLaTeX and the common AMS math, Latin Modern, fontspec and longtable packages):
+
+```sh
+xelatex CN-001.tex
+xelatex CN-001.tex
+```
+
+The course notes can be built and distributed as individual PDFs; no proprietary tools are required. For CN-001, optional `python3 check.py` illustrates the definitions and exercises with exact arithmetic. The proofs themselves are in the notes.
+
+Teaching notes are working documents and will be corrected or expanded as the programme develops.
