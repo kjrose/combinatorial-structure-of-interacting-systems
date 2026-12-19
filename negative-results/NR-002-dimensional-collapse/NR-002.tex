@@ -627,40 +627,18 @@ transformations of the same scalar.
 
 \subsection{Open questions from different fields}
 
-The following directions arise from the construction; we make no claim that they are unsolved in the wider literature.
+\textbf{Combinatorial matrix realisation.} Fix integer row and column
+sums and the multiset of cell values. NR-002 exhibits two realisations
+of these data having different ranks and strong-flow support
+connectivity. What ranks and support-component structures are attainable
+within such a fibre? For instance, with a prescribed threshold, what is
+the computational complexity of deciding whether a realisation of rank
+at most \(k\) exists with connected strong-flow bipartite support? Here
+the histogram fixes entropy in advance; the problem concerns the
+combinatorial structure remaining after information measures are fixed.
+A literature review of matrix- and graph-realisation problems is needed
+before claiming novelty.
 
-\begin{itemize}
-\tightlist
-\item
-  \textbf{Combinatorics and algebra.} For integer matrices with fixed
-  row and column sums and a prescribed multiset of entries, characterise
-  the attainable ranks, spectral properties and support connectivity.
-  The two NR-002 matrices constitute one nontrivial fibre. How broad can
-  these ranges be as dimensions grow? Do particular regularity or
-  sparsity restrictions force structural equivalence? This is an
-  algebraic and combinatorial question about realizations of a
-  histogram-and-margins constraint.
-\item
-  \textbf{Optimisation and complexity.} Fix integer margins and
-  cell-value multiplicities. Decide whether there exists a table
-  realising them with rank at most \(k\), or with a connected
-  strong-flow graph for a prescribed threshold. Determine complexity or
-  tractable subclasses and possible parameterisations. Unlike minimising
-  coupling entropy, this formulation fixes the histogram and therefore
-  the entropy; it asks about structural degrees of freedom remaining
-  after information is fixed. Related matrix-realisation and
-  graph-realisation problems must be surveyed before making a novelty
-  claim.
-\item
-  \textbf{Geometry and dynamics.} The local dimension of a regular
-  constant-AMI fibre is known, but how are its strata organised when
-  support constraints are imposed? Can one move continuously within a
-  fibre between systems with dramatically different relaxation rates or
-  dependency responses? For balanced stochastic tables, obtain extremal
-  mixing or contraction bounds conditional on fixed margins and \(I\),
-  stating what class of chains and what notion of mixing is used. This
-  separates geometric feasibility from dynamical interpretation.
-\end{itemize}
 
 \section*{Reproduce the example}\label{reproduce-the-example}
 
