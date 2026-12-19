@@ -2,6 +2,8 @@
 
 An independent mathematical research programme by Kelly J. Rose.
 
+> **New to the programme?** Start with the [reader's guide](READING-GUIDE.md) — a guided path through the central questions, with optional mathematical background and specialist reading paths.
+
 This research programme investigates the relationship between the combinatorial structure of interacting systems and their observable behaviour, with particular emphasis on identifiability, resilience, redundancy, flexibility and discovery.
 
 Motivated by problems in mesoeconomics and ecological network theory, the aim is to establish mathematical results that hold independently of the particular domain in which a system is realised.
