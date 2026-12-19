@@ -10,6 +10,8 @@ An initial focus is on **negative results**: establishing what cannot be inferre
 
 The motivating distinction is between growth (the magnitude of realised flows), organisation (the arrangement of exchanges), and response (what the system can do when its conditions change). The first three notes investigate whether flow information can identify response, whether the standard measures provide independent information, and whether that information is comparable across classifications. Their positive conclusions point toward identity-preserving, structurally independent and resolution-aware observations.
 
+The [research programme roadmap](ROADMAP.md) sets out the next negative results, the constructive production-clutter programme, and the thermodynamic, financial-mathematical and game-theoretic research directions.
+
 ## Research areas
 
 - [Foundations](foundations/README.md) — mathematical models, observation maps and identifiability.
