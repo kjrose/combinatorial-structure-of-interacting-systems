@@ -586,6 +586,8 @@ overhead have no predictive value within a specified system class. It
 establishes that the listed whole-table indices do not independently
 resolve ambiguity once the accounting constraints are known.
 
+These comparisons fix the identities and marginal totals of the units. In practical input-output and ecological networks, deciding which units to observe is itself a modelling choice. The first table has two pairs of identical row and column profiles, so it admits a particularly natural coarsening. The second does not share that block structure. This gives a direct next question: can the measures themselves be compared across a change of classification, even when underlying exchange patterns are not changed? NR-003 investigates precisely this point.
+
 \section{Open questions}\label{open-questions}
 
 We began by asking whether a collection of measures could retain more of
@@ -611,7 +613,7 @@ another transformation of AMI.
 \item
   Is there a principled way to compare systems at different resolutions
   and classifications? The dependence of entropy-based measures on
-  aggregation will be investigated separately in NR-003.
+  aggregation is investigated separately in NR-003.
 \item
   What can be learned about genuine replacement capacity from
   information contained in realised flows, and what requires independent
@@ -622,6 +624,43 @@ The intent is not to discard information theory, but to determine
 precisely which information is being measured. A richer description of
 the organisation of interacting systems must look beyond names given to
 transformations of the same scalar.
+
+\subsection{Open questions from different fields}
+
+The following directions arise from the construction; we make no claim that they are unsolved in the wider literature.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Combinatorics and algebra.} For integer matrices with fixed
+  row and column sums and a prescribed multiset of entries, characterise
+  the attainable ranks, spectral properties and support connectivity.
+  The two NR-002 matrices constitute one nontrivial fibre. How broad can
+  these ranges be as dimensions grow? Do particular regularity or
+  sparsity restrictions force structural equivalence? This is an
+  algebraic and combinatorial question about realizations of a
+  histogram-and-margins constraint.
+\item
+  \textbf{Optimisation and complexity.} Fix integer margins and
+  cell-value multiplicities. Decide whether there exists a table
+  realising them with rank at most \(k\), or with a connected
+  strong-flow graph for a prescribed threshold. Determine complexity or
+  tractable subclasses and possible parameterisations. Unlike minimising
+  coupling entropy, this formulation fixes the histogram and therefore
+  the entropy; it asks about structural degrees of freedom remaining
+  after information is fixed. Related matrix-realisation and
+  graph-realisation problems must be surveyed before making a novelty
+  claim.
+\item
+  \textbf{Geometry and dynamics.} The local dimension of a regular
+  constant-AMI fibre is known, but how are its strata organised when
+  support constraints are imposed? Can one move continuously within a
+  fibre between systems with dramatically different relaxation rates or
+  dependency responses? For balanced stochastic tables, obtain extremal
+  mixing or contraction bounds conditional on fixed margins and \(I\),
+  stating what class of chains and what notion of mixing is used. This
+  separates geometric feasibility from dynamical interpretation.
+\end{itemize}
 
 \section*{Reproduce the example}\label{reproduce-the-example}
 
