@@ -8,7 +8,7 @@ Motivated by problems in mesoeconomics and ecological network theory, the aim is
 
 An initial focus is on **negative results**: establishing what cannot be inferred from commonly used structural and information-theoretic measures, and identifying the additional information necessary to overcome these limitations.
 
-The motivating distinction is between growth (the magnitude of realised flows), organisation (the arrangement of exchanges), and response (what the system can do when its conditions change). The first three notes investigate whether flow information can identify response, whether the standard measures provide independent information, and whether that information is comparable across classifications. Their positive conclusions point toward identity-preserving, structurally independent and resolution-aware observations.
+The motivating distinction is between growth (the magnitude of realised flows), organisation (the arrangement of exchanges), and response (what the system can do when its conditions change). The first three notes investigate whether flow information can identify response, whether the standard measures provide independent information, and whether that information is comparable across classifications. Their positive conclusions point toward identity-preserving, structurally independent and resolution-aware observations. NR-004 goes further: even complete realised flows do not necessarily identify production alternatives. Sharp capacity-response bounds make this distinction quantitative and lead toward production clutters.
 
 The [research programme roadmap](ROADMAP.md) sets out the next negative results, the constructive production-clutter programme, and the thermodynamic, financial-mathematical and game-theoretic research directions.
 
@@ -47,8 +47,10 @@ The README should introduce the argument in a readable form; substantive papers 
 | [NR-001 — Why average mutual information cannot determine cascade loss](negative-results/NR-001-ami-and-cascade-loss/README.md) | Working draft |
 | [NR-002 — Dimensional collapse of ecological flow measures](negative-results/NR-002-dimensional-collapse/README.md) | Working draft |
 | [NR-003 — Classification dependence of ecological flow measures](negative-results/NR-003-classification-dependence/README.md) | Working draft |
+| [NR-004 — Non-identifiability of production flexibility from input-output tables](negative-results/NR-004-production-flexibility/README.md) | Working draft |
+| [FND-001 — Observation maps, identifiability, and sharp response bounds](foundations/FND-001-identifiability/README.md) | Working draft |
 
-Read the [working review of NR-001 through NR-003](negative-results/NR-001-003-review.md) for the narrative, surviving results and cross-disciplinary directions.
+Read the [four-note working synthesis](negative-results/NR-001-004-review.md) for the narrative, surviving results and constructive next direction; the [first three-note review](negative-results/NR-001-003-review.md) is retained.
 
 See the [negative-results index](negative-results/README.md) for the wider research agenda.
 
