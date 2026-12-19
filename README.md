@@ -16,6 +16,8 @@ The [research programme roadmap](ROADMAP.md) sets out the next negative results,
 
 - [Foundations](foundations/README.md) — mathematical models, observation maps and identifiability.
 - [Negative results](negative-results/README.md) — impossibility results, counterexamples and limitations of structural invariants.
+- [Positive results](results/README.md) — exact interpretations, constructive theorems and boundaries of validity.
+- [Course notes](course-notes/README.md) — self-contained mathematical refreshers, proofs, exercises and worked examples.
 - [Production clutters](production-clutters/README.md) — combinatorial representations of production alternatives, substitution and redundancy.
 - [Economic discovery](economic-discovery/README.md) — feasible transformations, generalised arbitrage and the adjacent possible.
 - [Ecological networks](ecological-networks/README.md) — structural and information-theoretic properties of ecological systems.
@@ -40,6 +42,8 @@ Rigour and intuition are complementary. The narrative should make the mathematic
 
 The README should introduce the argument in a readable form; substantive papers should also have a self-contained LaTeX source, a compiled PDF when available, and reproducible verification where applicable. [NR-001](negative-results/NR-001-ami-and-cascade-loss/README.md) is the first example of this convention.
 
+The course notes are background material, not research-priority claims. Research papers should link to appropriate background notes when using less familiar mathematical tools. The positive series distinguishes established benchmarks from derived consequences and new results, without asserting novelty until the relevant literature has been checked.
+
 ## Research notes
 
 | Note | Status |
@@ -49,6 +53,8 @@ The README should introduce the argument in a readable form; substantive papers 
 | [NR-003 — Classification dependence of ecological flow measures](negative-results/NR-003-classification-dependence/README.md) | Working draft |
 | [NR-004 — Non-identifiability of production flexibility from input-output tables](negative-results/NR-004-production-flexibility/README.md) | Working draft |
 | [FND-001 — Observation maps, identifiability, and sharp response bounds](foundations/FND-001-identifiability/README.md) | Working draft |
+| [R-001 — Mutual information as the value of a signal in log-optimal allocation](results/R-001-information-and-log-growth/README.md) | Working draft |
+| [R-002 — Mutual information as correlation free energy](results/R-002-correlation-free-energy/README.md) | Working draft |
 
 Read the [four-note working synthesis](negative-results/NR-001-004-review.md) for the narrative, surviving results and constructive next direction; the [first three-note review](negative-results/NR-001-003-review.md) is retained.
 
