@@ -2,7 +2,7 @@
 
 **Kelly J. Rose · Working draft for review · 19 December 2026**
 
-Read the [LaTeX paper](NR-003.tex), [compiled PDF](NR-003.pdf), or [reproducible verification](check.py). This note follows [NR-001](../NR-001-ami-and-cascade-loss/README.md) and [NR-002](../NR-002-dimensional-collapse/README.md). No mathematical priority or independent peer-review claim is made.
+Read the [LaTeX paper](NR-003.tex) or [reproducible verification](check.py). To build the review PDF, run `xelatex NR-003.tex` twice. This note follows [NR-001](../NR-001-ami-and-cascade-loss/README.md) and [NR-002](../NR-002-dimensional-collapse/README.md). No mathematical priority or independent peer-review claim is made.
 
 ## 1. Motivation
 
