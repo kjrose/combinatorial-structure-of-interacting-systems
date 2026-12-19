@@ -8,7 +8,7 @@ Motivated by problems in mesoeconomics and ecological network theory, the aim is
 
 An initial focus is on **negative results**: establishing what cannot be inferred from commonly used structural and information-theoretic measures, and identifying the additional information necessary to overcome these limitations.
 
-The motivating distinction is between growth (the magnitude of realised flows), organisation (the arrangement of exchanges), and response (what the system can do when its conditions change). The first three notes investigate whether flow information can identify response, whether the standard measures provide independent information, and whether that information is comparable across classifications. Their positive conclusions point toward identity-preserving, structurally independent and resolution-aware observations. NR-004 goes further: even complete realised flows do not necessarily identify production alternatives. Sharp capacity-response bounds make this distinction quantitative and lead toward production clutters.
+The motivating distinction is between growth (the magnitude of realised flows), organisation (the arrangement of exchanges), and response (what the system can do when its conditions change). The first three notes investigate whether flow information can identify response, whether the standard measures provide independent information, and whether that information is comparable across classifications. Their positive conclusions point toward identity-preserving, structurally independent and resolution-aware observations. NR-004 goes further: even complete realised flows do not necessarily identify production alternatives. Sharp capacity-response bounds make this distinction quantitative and lead toward production clutters. R-003 constructs these clutters within the priced production model at sufficiently low targets and proves sharp resilience and reliability bounds from incomplete intervention data.
 
 The [research programme roadmap](ROADMAP.md) sets out the next negative results, the constructive production-clutter programme, and the thermodynamic, financial-mathematical and game-theoretic research directions.
 
@@ -55,6 +55,7 @@ The course notes are background material, not research-priority claims. Research
 | [FND-001 — Observation maps, identifiability, and sharp response bounds](foundations/FND-001-identifiability/README.md) | Working draft |
 | [R-001 — Mutual information as the value of a signal in log-optimal allocation](results/R-001-information-and-log-growth/README.md) | Working draft |
 | [R-002 — Mutual information as correlation free energy](results/R-002-correlation-free-energy/README.md) | Working draft |
+| [R-003 — Production clutters: sharp resilience bounds and identification by intervention](results/R-003-production-clutter-resilience/README.md) | Working draft |
 
 Read the [four-note working synthesis](negative-results/NR-001-004-review.md) for the narrative, surviving results and constructive next direction; the [first three-note review](negative-results/NR-001-003-review.md) is retained.
 
