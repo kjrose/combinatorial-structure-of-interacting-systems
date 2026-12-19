@@ -393,40 +393,18 @@ not analyse every convention for boundary inputs or exports.
 
 \subsection{Open questions from different fields}
 
-The following are questions suggested by the obstruction, not claims
-that no related results are known.
+\textbf{Arithmetic reconstruction.} The return-count relation
+\(b_k=\sum_{d\mid k}d a_d\) is a divisor-sum transform, with classical
+M\"obius inversion giving \(a_d=d^{-1}\sum_{e\mid d}\mu(d/e)b_e\). But
+complete observations are not always available. Let \(n\) be known and
+restrict the unknown cycle counts to nonnegative integers with
+\(\sum_d d a_d=n\) and \(a_1=0\). Which finite sets of exponents \(K\)
+make \((b_k)_{k\in K}\) injective on this class? Can one choose a small
+set of inexpensive exponents, or reconstruct the cycle counts stably
+from noisy partial traces? This is a constrained arithmetic inverse
+problem prompted by the surviving result, not a claim that M\"obius
+inversion itself is new.
 
-\begin{itemize}
-\tightlist
-\item
-  \textbf{Number theory and arithmetic reconstruction.} The return-count
-  sequence is a divisor-sum transform of the cycle counts. Knowing
-  \(b_1,\ldots,b_n\) yields exact inversion. With \(n\) known but only
-  an admissible subset of the \(b_k\) observable, what collections of
-  exponents distinguish all possible loop-free cycle multisets? What is
-  the minimum number or total cost of such observations, and how stable
-  is the reconstruction to bounded measurement error? This is a finite
-  constrained arithmetic inverse problem, not an assertion that M\"obius
-  inversion itself is open.
-\item
-  \textbf{Complexity theory and query models.} Suppose a permutation
-  network is hidden, n is known, and querying a vertex reveals its
-  successor. How many deterministic or randomised queries are necessary
-  to approximate the distribution of single-unit cascade losses, or to
-  distinguish networks whose maximum cascade losses are separated by a
-  specified fraction? The goal is to compare indirect global statistics
-  with the cost of acquiring identity-preserving local data. The precise
-  oracle and error model must be stated.
-\item
-  \textbf{Dynamical systems.} NR-001's positive-flow extension preserves
-  the AMI profile yet changes the return law. For a specified threshold
-  or graded dependency rule, can strongly mixing positive-flow systems
-  with common stationary distribution and endpoint AMI profiles exhibit
-  substantially different operational cascades? Conversely, what
-  additional return, hitting-time or reachability observables yield
-  stability bounds? This asks for a new response model, not an extension
-  already proved in NR-001.
-\end{itemize}
 
 \section*{Reproduce the example}\label{reproduce-the-example}
 
