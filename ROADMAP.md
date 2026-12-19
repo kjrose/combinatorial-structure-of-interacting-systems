@@ -33,7 +33,9 @@ If an analogy cannot be made precise or provides no new question, document that 
 
 ## 3. Thermodynamics, irreversibility and statistical mechanics
 
-### Candidate note: Organisation is not dissipation
+### Working draft R-002: Correlation free energy and dissipation
+
+[R-002 — Mutual information as correlation free energy](results/R-002-correlation-free-energy/README.md) establishes the classical additive-energy correlation identity, its interaction-energy correction, and the following comparison of stationary flows. Further work on attainable trade-offs and dynamics remains open within the programme.
 
 Begin with a balanced stationary Markov flow $P_{ij}=\pi_i Q_{ij}$, where $Q$ is a transition kernel and $\pi$ its stationary law. Contrast AMI (departure from endpoint independence) with the dimensionless time-reversal asymmetry $D_{\mathrm{KL}}(P\Vert P^\mathsf T)$. For a stationary Markov chain this is the one-step forward-versus-reversed path divergence; a physical entropy production or heat interpretation requires further assumptions about time reversal, energies, reservoirs and local detailed balance.
 
@@ -52,7 +54,7 @@ b&c&a
 \end{pmatrix}.
 $$
 
-Both have uniform margins and the same multiset of cell values, hence identical AMI and the whole-table measures of NR-002 at fixed throughput. The first is symmetric; the second is not. Their time-reversal divergences are respectively zero and $(b-c)\log(b/c)>0$. Develop this explicit obstruction, then investigate which additional constraints permit bounds linking information, currents, dissipation and relaxation. Do not identify throughput times AMI with an energy unless a physical model gives the appropriate units and conversion.
+Both have uniform margins and the same multiset of cell values, hence identical AMI and the whole-table measures of NR-002 at fixed throughput. The first is symmetric; the second is not. Their time-reversal divergences are respectively zero and $(b-c)\log(b/c)>0$. R-002 develops this explicit obstruction; next investigate which additional constraints permit bounds linking information, currents, dissipation and relaxation. Do not identify throughput times AMI with an energy unless a physical model gives the appropriate units and conversion.
 
 ### Constructive questions
 
@@ -62,7 +64,9 @@ Both have uniform margins and the same multiset of cell values, hence identical 
 
 ## 4. Financial mathematics, gauge invariance and strategic dynamics
 
-### Candidate note: When information is economically valuable
+### Working draft R-001: When information is economically valuable
+
+[R-001 — Mutual information as the value of a signal in log-optimal allocation](results/R-001-information-and-log-growth/README.md) derives the classical Kelly benchmark and an exact constrained-allocation correction, including the upper bound for common convex feasible sets and a counterexample for a nonconvex action menu.
 
 Use an idealized log-optimal betting model as a positive benchmark. For a complete set of mutually exclusive outcomes $Y$, a fixed positive payoff multiplier $o_y$, and a signal $X$, a bettor allocates unit wealth over the outcomes. The best allocations, with and without the signal, are respectively the conditional and marginal outcome distributions. The difference in optimal expected log wealth is
 
@@ -70,7 +74,7 @@ $$
 \mathbb E\log \frac{p(Y\mid X)}{p(Y)}=I(X;Y).
 $$
 
-This is a benchmark to derive under explicit assumptions (complete contingent bets, fixed odds, log utility, observable signal before allocation), not a theorem equating arbitrary network AMI with profits. Determine what survives with incomplete markets, risk and utility constraints, transaction costs, portfolio feasibility and strategic price formation. In a realised-flow network, identify what would correspond to the signal, payoff and admissible decision; without these, financial value is not specified.
+This is a classical benchmark derived under explicit assumptions (complete contingent bets, fixed odds, log utility, observable signal before allocation), not a theorem equating arbitrary network AMI with profits. Determine what survives with incomplete markets, risk and utility constraints, transaction costs, portfolio feasibility and strategic price formation. In a realised-flow network, identify what would correspond to the signal, payoff and admissible decision; without these, financial value is not specified.
 
 ### Candidate note: Flows, prices and arbitrage are different observations
 
@@ -86,6 +90,8 @@ The initial goal is to state exactly what a flow statistic can and cannot determ
 
 ## 5. From observed flows to constructive combinatorial models
 
+[CN-001 — Introduction to clutters and blockers](course-notes/CN-001-clutters-and-blockers/README.md) provides a self-contained mathematical refresher for this track, including worked exercises, proofs of classical results, and cautions about production interpretations. Further [course notes](course-notes/README.md) will accompany research where the background warrants it.
+
 After NR-004, the [production clutters](production-clutters/README.md) thread becomes central. For a fixed output target and specified capacities, collect the inclusion-minimal supplier sets that can attain the target. Their blockers describe the minimal sets of supplier failures that intersect every feasible minimal set. Study the observation and intervention cost of learning this structure, bounds on resilience, and how the feasible set changes across output targets, prices, time or resources.
 
 Combine this with [economic discovery](economic-discovery/README.md): the distinction between a system's present realised configuration, its feasible alternatives, and configurations that become attainable after new transformations. Here the dynamics and game-theoretic questions above may connect naturally to combinatorics. Develop the model before choosing the measure; preserve both useful positive results and clear impossibility statements.
@@ -93,7 +99,7 @@ Combine this with [economic discovery](economic-discovery/README.md): the distin
 ## 6. Research sequence and standards
 
 1. **Draft-stage milestone:** NR-004 and FND-001 have working drafts, exact example checks and a four-note synthesis. Review them independently and begin formalizing production clutters, with target-specific blockers and the cost of identifying minimal feasible supplier sets.
-2. Develop the thermodynamic and financial benchmark/counterexample notes in parallel as distinct questions. They need not wait for the full constructive programme; reserve permanent numbering and publication status until the mathematical content is clear.
+2. **Draft-stage milestone:** R-001 and R-002 contain the financial and thermodynamic benchmarks, exact corrections and boundary examples. Review these as distinct questions; extend the positive series as models and proofs mature, without assigning novelty or publication status prematurely. CN-001 is available as an introductory companion to the production-clutter work.
 3. Build model-specific positive results for dynamics, value and discovery, with counterexamples testing the assumptions and reproducible calculations as appropriate.
 4. Conduct targeted prior-art reviews (information-theoretic prediction, stochastic thermodynamics and feedback, log-optimal portfolios and information, no-arbitrage and gauge formulations, network games, production technologies and hypergraph realization) before making claims about novelty or asserting that a question is open in the literature.
 
