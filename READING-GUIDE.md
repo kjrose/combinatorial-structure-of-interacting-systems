@@ -48,7 +48,7 @@ Begin with the motivation rather than the formal statement. Compare the two netw
 
 The natural objection to NR-001 is that one statistic alone is too little. NR-002 asks whether the other familiar ecological flow measures supply independent coordinates. Under fixed throughput and margins, several apparently different measures carry the same information. The note makes clear which structural distinctions are still missing.
 
-**Detour:** Revisit CN-002 §§2–6, especially the entropy identities and worked flow table. Convexity and transportation-polytope background will be addressed in the planned CN-003; the paper's own examples are the place to start in the meantime.
+**Detour:** Revisit CN-002 §§2–6, especially the entropy identities and worked flow table. See [CN-003](course-notes/CN-003-convexity-and-production/README.md) §8 for a two-sector transportation polytope.
 
 ### 3. Does the answer depend on how we classify the system?
 
@@ -70,7 +70,7 @@ The first three examples are instances of a general question: if two admissible 
 
 The key transition: suppose we stop compressing the flow data altogether. Even complete labelled realised transactions, prices and cost-minimality need not identify whether inputs can substitute for one another. Follow the complementary and substitutable production examples, then the sharp capacity-response envelopes. Notice that the ambiguity is about technology, not merely the choice of statistic.
 
-**Detour:** The assumptions on monotone, concave, constant-returns production functions matter. The note defines its model and develops the bounds; the planned CN-003 will supply further convexity and linear-programming background. For a formal treatment of the uncertainty interval, return to FND-001.
+**Detour:** The assumptions on monotone, concave, constant-returns production functions matter. Read [CN-003](course-notes/CN-003-convexity-and-production/README.md) §§1–5 for supporting prices and production bounds. For a formal treatment of the uncertainty interval, return to FND-001.
 
 ### 6. What could we observe instead?
 
@@ -80,7 +80,11 @@ CN-001 §§1–4 establish the language of minimal feasible sets and their block
 
 For the distributionally robust reliability section, revisit CN-002 §§3 and 8 (relative entropy and binary robust probabilities). The reference distribution is now a law on supplier-survival states, not the original endpoint distribution of realised flows.
 
-This is the present constructive end of the main reading path. A single clutter is target-specific; it does not encode every quantitative or dynamic production possibility.
+### 7. Can one technology explain all the targets?
+
+Read [R-005](results/R-005-production-clutter-geometry/README.md). If any two of three suppliers can produce 100, why must all three be able to produce at least 150 under this model? Try the half-scale plan, then check what happens when only prices change.
+
+**Detour:** [CN-003](course-notes/CN-003-convexity-and-production/README.md) §§4–7 explains how a feasible plan and matching input weights certify the answer. Return to the compatibility theorem for the general test.
 
 ## Parallel reading paths
 
@@ -91,7 +95,7 @@ These strands share the programme's questions about structure and observation, b
 | Information theory and ecological networks | NR-001 → NR-002 → NR-003; CN-002 as needed | What information measures identify, how they relate, and how classification changes them. |
 | Financial mathematics | [R-001](results/R-001-information-and-log-growth/README.md); CN-002 §9; then NR-002 or the roadmap's financial branch | Mutual information has an exact value in the classical log-optimal contingent allocation model, with restrictions when actions are constrained. |
 | Statistical mechanics and irreversibility | [R-002](results/R-002-correlation-free-energy/README.md); CN-002 §§3, 6 and 9; then NR-003 | Correlation free energy has a precise interpretation under energy assumptions. Endpoint AMI and time-reversal asymmetry need not agree. |
-| Combinatorial optimisation, reliability and learning | NR-004 → CN-001 → FND-001 → R-003 | Minimal success and failure sets, incomplete observation, sharp bounds, and experiment selection. |
+| Combinatorial optimisation, reliability and learning | NR-004 → CN-001 → FND-001 → R-003 → R-005 | Minimal success and failure sets, incomplete observation, sharp bounds, and experiment selection. |
 | Input-output economics and structural change | [R-004](results/R-004-dual-trophic-structure/README.md); then NR-003 and the roadmap's trophic branch | A distinct earlier line of work on sectoral dependence and provision. R-004 is a prospectus with an historical observation to replicate, not a verified empirical finding. CN-006 is planned. |
 | Economic discovery and changing possibilities | NR-004 → R-003 → [economic discovery](economic-discovery/README.md) → [roadmap](ROADMAP.md) | How transformations might change the set of future feasible transformations, rather than merely the observed allocation. |
 
@@ -110,6 +114,6 @@ These are directions suggested by the present work, not assertions that the ques
 
 ## Research status and how this guide will evolve
 
-The NR, FND and R-001–003 notes are working drafts, not independently reviewed publications; R-004 is a prospectus. Course notes are background, not claims to new mathematics. For a technical assessment, consult the full mathematical arguments, assumptions, source files and reproducible checks in the individual note directories. See the [course-note index](course-notes/README.md) for background topics that are available or planned.
+The NR, FND and R-001–003 and R-005 notes are working drafts, not independently reviewed publications; R-004 is a prospectus. Course notes are background, not claims to new mathematics. For a technical assessment, consult the full mathematical arguments, assumptions, source files and reproducible checks in the individual note directories. See the [course-note index](course-notes/README.md) for background topics that are available or planned.
 
 As notes are added, this guide should be updated where they belong in the logical progression: identify the question they answer, the preceding result they build on, any optional background detour, and what the reader is ready to investigate next. The [research roadmap](ROADMAP.md) remains the forward-looking account of the programme.
