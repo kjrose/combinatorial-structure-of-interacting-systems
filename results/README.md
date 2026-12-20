@@ -18,6 +18,7 @@ Working-draft status is not a priority claim or a peer-review designation.
 | [R-002](R-002-correlation-free-energy/README.md) | Mutual information as correlation free energy | Classical Gibbs and correlation/measurement identities; interaction correction and separation from time-reversal asymmetry. Working draft. |
 | [R-003](R-003-production-clutter-resilience/README.md) | Production clutters: sharp resilience bounds and identification by intervention | Exact binary intervention envelopes, priced-observation realisation, query certificates and KL-robust reliability. Working draft. |
 | [R-004](R-004-dual-trophic-structure/README.md) | Dual trophic structure in input–output networks | Research prospectus; author's recollection of historical trophic contraction, candidate Leontief measures, preliminary identities and empirical replication plan. Not a verified empirical result. |
+| [R-005](R-005-production-clutter-geometry/README.md) | The geometry of production clutters across output targets | Working draft. Joint compatibility of priced observations, successes and failures by fractional packing. See [CN-003](../course-notes/CN-003-convexity-and-production/README.md). |
 
 The first two notes reflect motivations in the author's earlier mesoeconomic work. Their established mathematical antecedents are cited; no priority or novelty is asserted for those established identities.
 
