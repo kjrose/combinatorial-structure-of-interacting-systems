@@ -1,0 +1,58 @@
+Model parameters: essential product share >= 0.05, qualifying origin share >= 0.1, origin failure probability 0.05
+Reliability is exact under independent COUNTRY failures (memoized deletion/contraction on the minimal failure sets);
+reliability_product_formula is the earlier, incorrect product over essential products, kept for comparison only.
+Buyer-years with an essential product that has no qualifying origin (excluded from failure-size and reliability summaries): 0 of 21528
+Exact minus product formula over 21528 buyer-years: mean 0.13926, max 0.40964, share with a difference > 1e-12: 0.991
+Output-weighted summaries (share of output in industries with the property):
+CAN
+ year  share_output_no_qualifying_origin  mean_min_failure  share_k1  share_spof_domestic_only  share_spof_foreign  share_spof_usa  reliability  reliability_product_formula
+ 1965                                0.0             1.000     1.000                     1.000               0.000           0.000        0.950                        0.825
+ 1971                                0.0             1.000     1.000                     1.000               0.000           0.000        0.950                        0.811
+ 1976                                0.0             1.025     0.975                     0.932               0.043           0.043        0.949                        0.819
+ 1981                                0.0             1.000     1.000                     0.964               0.036           0.036        0.948                        0.810
+ 1986                                0.0             1.000     1.000                     0.950               0.050           0.050        0.948                        0.820
+ 1990                                0.0             1.017     0.983                     0.983               0.000           0.000        0.951                        0.824
+ 1995                                0.0             1.000     1.000                     1.000               0.000           0.000        0.950                        0.813
+ 2000                                0.0             1.000     1.000                     0.867               0.133           0.133        0.944                        0.813
+MEX
+ year  share_output_no_qualifying_origin  mean_min_failure  share_k1  share_spof_domestic_only  share_spof_foreign  share_spof_usa  reliability  reliability_product_formula
+ 1965                                0.0             1.000     1.000                     1.000               0.000           0.000        0.950                        0.837
+ 1971                                0.0             1.000     1.000                     1.000               0.000           0.000        0.950                        0.841
+ 1976                                0.0             1.000     1.000                     1.000               0.000           0.000        0.950                        0.830
+ 1981                                0.0             1.000     1.000                     0.991               0.009           0.009        0.950                        0.848
+ 1986                                0.0             1.000     1.000                     0.992               0.008           0.008        0.950                        0.856
+ 1990                                0.0             1.000     1.000                     0.993               0.007           0.007        0.950                        0.849
+ 1995                                0.0             1.000     1.000                     0.993               0.007           0.007        0.950                        0.850
+ 2000                                0.0             1.062     0.938                     0.931               0.007           0.007        0.953                        0.862
+USA
+ year  share_output_no_qualifying_origin  mean_min_failure  share_k1  share_spof_domestic_only  share_spof_foreign  share_spof_usa  reliability  reliability_product_formula
+ 1965                                0.0             1.000     1.000                     1.000                 0.0             0.0        0.950                        0.773
+ 1971                                0.0             1.000     1.000                     1.000                 0.0             0.0        0.950                        0.762
+ 1976                                0.0             1.000     1.000                     1.000                 0.0             0.0        0.950                        0.783
+ 1981                                0.0             1.000     1.000                     1.000                 0.0             0.0        0.950                        0.775
+ 1986                                0.0             1.000     1.000                     1.000                 0.0             0.0        0.950                        0.772
+ 1990                                0.0             1.000     1.000                     1.000                 0.0             0.0        0.950                        0.795
+ 1995                                0.0             1.000     1.000                     1.000                 0.0             0.0        0.950                        0.818
+ 2000                                0.0             1.012     0.988                     0.988                 0.0             0.0        0.951                        0.822
+World:
+ year  share_output_no_qualifying_origin  mean_min_failure  share_k1  share_spof_domestic_only  share_spof_foreign  share_spof_usa  reliability  reliability_product_formula
+ 1965                                0.0             1.002     0.999                     0.998               0.000           0.000         0.95                        0.792
+ 1970                                0.0             1.001     0.999                     0.998               0.001           0.001         0.95                        0.787
+ 1975                                0.0             1.002     0.998                     0.997               0.002           0.001         0.95                        0.789
+ 1980                                0.0             1.003     0.998                     0.997               0.001           0.001         0.95                        0.786
+ 1985                                0.0             1.003     0.997                     0.995               0.002           0.001         0.95                        0.783
+ 1990                                0.0             1.002     0.998                     0.998               0.000           0.000         0.95                        0.791
+ 1995                                0.0             1.001     0.999                     0.998               0.000           0.000         0.95                        0.796
+ 2000                                0.0             1.007     0.994                     0.990               0.003           0.003         0.95                        0.804
+
+Canada 1990 vs 1995 under nine threshold choices:
+ theta_e  eps_o  share_spof_usa_1990  share_spof_usa_1995  share_k1_1990  share_k1_1995  mean_min_failure_1990  mean_min_failure_1995  reliability_1990  reliability_1995  share_no_qualifying_1990  share_no_qualifying_1995
+    0.02   0.05                0.000                0.000          1.000            1.0                  1.000                    1.0             0.950             0.950                       0.0                       0.0
+    0.02   0.10                0.000                0.000          1.000            1.0                  1.000                    1.0             0.950             0.949                       0.0                       0.0
+    0.02   0.20                0.425                0.504          1.000            1.0                  1.000                    1.0             0.930             0.926                       0.0                       0.0
+    0.05   0.05                0.000                0.000          0.983            1.0                  1.050                    1.0             0.951             0.950                       0.0                       0.0
+    0.05   0.10                0.000                0.000          0.983            1.0                  1.017                    1.0             0.951             0.950                       0.0                       0.0
+    0.05   0.20                0.051                0.186          1.000            1.0                  1.000                    1.0             0.948             0.941                       0.0                       0.0
+    0.10   0.05                0.000                0.000          0.971            1.0                  1.062                    1.0             0.951             0.950                       0.0                       0.0
+    0.10   0.10                0.000                0.000          0.971            1.0                  1.029                    1.0             0.951             0.950                       0.0                       0.0
+    0.10   0.20                0.031                0.098          0.988            1.0                  1.012                    1.0             0.949             0.945                       0.0                       0.0

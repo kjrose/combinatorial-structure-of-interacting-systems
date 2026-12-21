@@ -2,6 +2,8 @@
 
 Experiment for [NR-001](../../negative-results/NR-001-ami-and-cascade-loss/README.md) and [NR-002](../../negative-results/NR-002-dimensional-collapse/README.md), using the same data as [EXP-001](../EXP-001-lrwiod-national-depth/README.md) and [EXP-002](../EXP-002-lrwiod-global-depth/README.md). Working draft, 21 December 2026.
 
+**Later data-validity audit ([EXP-017](../EXP-017-data-validity-audit/README.md)).** The historical national results below used all tables; 222 of 900 augmented domestic tables (70 of 283 benchmarks) are signed and are not probability laws. The audited eligible sample contains 678 tables (213 benchmarks). The balanced-table identities and walk interpretations require their stated probabilistic domain. In the eligible sample, the AMI–two-step-return correlation is +0.028 (original +0.230); the mean-depth/HEM LOCO R² is 0.951 (original 0.933), and information-index LOCO R² remains weak (maximum 0.092). The 1990–95 comparison now covers 11 countries, not 16. See EXP-017 for dispositions and the post-review residual recheck status. The tables and figures below are preserved as the historical version A, not asserted as valid probability measurements on the signed observations.
+
 ## Question
 
 NR-001 and NR-002 prove what AMI and the ascendency family **cannot** determine in principle. They explicitly leave open whether the indices are useful in practice, as descriptions of real economies or as heuristics within a defined family of systems. This experiment computes every NR-001 and NR-002 quantity for all 900 national tables (25 countries, 1965–2000) and all 36 world tables, and tests them against two explicitly stated failure rules, as NR-001 requires.
@@ -16,7 +18,7 @@ NR-001 and NR-002 prove what AMI and the ascendency family **cannot** determine 
 
 National tables: `lr_wiod_niot_final.csv` (EXP-001), 23 sectors; 283 benchmark country-years are used for inference, all 900 for the history files. World tables: `wiot_cur.parquet` from EXP-002's conversion, 598 region-sectors.
 
-NR-002 requires one flow table for every index. The table used here is the **balanced, boundary-augmented domestic table**: 23 industries plus one boundary node, with domestic intermediate flows (import proportionality, as in EXP-001), domestic output to final use (including exports) into the boundary, and value added plus imported inputs out of it. Row and column sums agree, so NR-001's walk is well defined. Self-supply is admissible, so the maximum AMI at these margins is H(r) and η = I/H(r) exactly. The internal-only block (no boundary) is reported alongside to show how much the convention matters.
+NR-002 requires one flow table for every index. The table used here is the **balanced, boundary-augmented domestic table**: 23 industries plus one boundary node, with domestic intermediate flows (import proportionality, as in EXP-001), domestic output to final use (including exports) into the boundary, and value added plus imported inputs out of it. On eligible tables with positive row sums, row and column sums agree, so NR-001's walk is well defined. Self-supply is admissible, so the maximum AMI at these margins is H(r) and η = I/H(r) exactly. The internal-only block (no boundary) is reported alongside to show how much the convention matters.
 
 **Failure rules** (stated, as NR-001 requires; neither is claimed to be realistic):
 

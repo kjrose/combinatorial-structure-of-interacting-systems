@@ -1,0 +1,79 @@
+V1. Coarse-graining never increases the symmetrised irreversibility (data-processing inequality); checked on all 900 tables
+  monotone along 23 -> 12 -> 6 -> 3 in every table: True;  tables with zero-mass one-way flows: 31.9%
+  median irreversibility by resolution: 23: 0.1327, 12: 0.0851, 6: 0.0385, 3: 0.0163
+  balanced augmented tables are divergence-free, so their net flow has no gradient part: max gradient share over 900 tables = 1.3e-31
+
+V2. Distributions across 283 benchmark tables
+  Spearman(symmetrised, mutual-support KL) = 0.97
+     irreversibility  kl_mutual_support  net_share  internal_net_share  internal_gradient_share  mackay_incoherence
+min           0.0775             0.1211     0.1329              0.3518                   0.0825              0.4666
+50%           0.1327             0.3321     0.2373              0.4451                   0.2071              0.7629
+max           0.2857             0.7116     0.3922              0.6154                   0.4386              0.8685
+
+V3. Does the new family add a dimension? Spearman with existing indices, and PCA with and without it
+                         aug_I  aug_S  GO_over_boundary  T_xsd  Td_xsd  dom_stage_share  rho_Ad  incoherence  return_k2  second_eigenvalue  max_supplier_share
+irreversibility           0.79   0.72              0.64   0.40    0.76             0.45    0.58         0.29       0.09              -0.62                0.47
+internal_gradient_share  -0.24  -0.10              0.04  -0.22   -0.07             0.15   -0.07        -0.26       0.02              -0.13               -0.02
+mackay_incoherence       -0.61  -0.20             -0.01  -0.42   -0.23             0.10    0.05        -0.11       0.28               0.12                0.04
+  participation ratio: existing 11 indices 2.75;  plus the 3 new 3.38
+  R^2 of irreversibility on the 11 existing indices: 0.95
+  R^2 of internal_gradient_share on the 11 existing indices: 0.27
+  R^2 of mackay_incoherence on the 11 existing indices: 0.78
+
+V4. History at benchmark years
+CAN
+ year  irreversibility  net_share  internal_gradient_share  mackay_incoherence
+ 1971           0.1703     0.2627                   0.1970              0.6922
+ 1976           0.1606     0.2503                   0.1584              0.7165
+ 1981           0.1706     0.2615                   0.1338              0.7320
+ 1986           0.1581     0.2451                   0.1736              0.7224
+ 1990           0.1565     0.2403                   0.1870              0.7273
+ 1995           0.1130     0.2147                   0.3281              0.7648
+ 1996           0.1159     0.2190                   0.3017              0.7657
+ 1997           0.1152     0.2170                   0.3233              0.7670
+ 1998           0.1127     0.2147                   0.3471              0.7632
+ 1999           0.1140     0.2187                   0.3260              0.7638
+ 2000           0.1160     0.2221                   0.3179              0.7737
+USA
+ year  irreversibility  net_share  internal_gradient_share  mackay_incoherence
+ 1965           0.1272     0.2230                   0.1640              0.8353
+ 1970           0.1179     0.2119                   0.1692              0.8427
+ 1975           0.1293     0.2322                   0.1774              0.8146
+ 1980           0.1344     0.2348                   0.1323              0.8334
+ 1985           0.1235     0.2264                   0.2192              0.8099
+ 1990           0.1055     0.2043                   0.2204              0.8299
+ 1995           0.0918     0.1936                   0.2494              0.8470
+ 2000           0.0875     0.1829                   0.2878              0.8586
+MEX
+ year  irreversibility  net_share  internal_gradient_share  mackay_incoherence
+ 1970           0.1721     0.2670                   0.1550              0.5418
+ 1975           0.1633     0.2634                   0.1527              0.5426
+ 1980           0.1728     0.2547                   0.2071              0.4666
+ 1995           0.1629     0.2756                   0.2379              0.5693
+ 1996           0.1504     0.2645                   0.2348              0.5969
+ 1997           0.1463     0.2590                   0.2263              0.6111
+ 1998           0.1463     0.2558                   0.2297              0.5944
+ 1999           0.1451     0.2546                   0.2401              0.5912
+ 2000           0.1400     0.2497                   0.2517              0.6022
+  irreversibility (1 = largest fall), 1990 (or last pre-1995 benchmark) to 1995 per year: Canada -0.0087, rank 3 of 16
+  internal gradient share (1 = largest rise), 1990 (or last pre-1995 benchmark) to 1995 per year: Canada +0.0282, rank 1 of 16
+
+V5. World table, every year
+ year  irreversibility  net_share  internal_gradient_share  mackay_incoherence
+ 1965           0.1996     0.2961                   0.0069              0.7514
+ 1970           0.1998     0.2972                   0.0068              0.7565
+ 1975           0.2206     0.3186                   0.0081              0.7441
+ 1980           0.2315     0.3258                   0.0082              0.7504
+ 1985           0.2071     0.3062                   0.0083              0.7592
+ 1990           0.1936     0.2969                   0.0087              0.7667
+ 1995           0.1795     0.2879                   0.0095              0.7806
+ 2000           0.1747     0.2779                   0.0102              0.8059
+
+V6. Exploratory: irreversibility and internal gradient share as growth predictors (EXP-004 sample, country and year effects)
+              predictor outcome   n   beta    se     p  q_BH
+        irreversibility  g_next 258  0.896 0.526 0.102 0.578
+        irreversibility g_next3 210  0.392 0.726 0.595 0.892
+internal_gradient_share  g_next 258  0.069 0.559 0.902 0.902
+internal_gradient_share g_next3 210 -0.299 0.371 0.428 0.856
+     mackay_incoherence  g_next 258 -0.080 0.332 0.812 0.902
+     mackay_incoherence g_next3 210  0.609 0.453 0.193 0.578

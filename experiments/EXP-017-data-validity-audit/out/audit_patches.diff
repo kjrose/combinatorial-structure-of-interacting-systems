@@ -1,0 +1,10 @@
+--- a/EXP-003-information-indices-real-tables/exp003.py	2026-12-21 14:45:53.386906394 -0600
++++ b/EXP-003-information-indices-real-tables/exp003.py	2026-12-21 14:46:13.539202285 -0600
+@@ -50,6 +50,7 @@
+     Ad = (1 - m)[:, None] * A; Zd = Ad * x[None, :]
+     n = len(x); F = np.zeros((n + 1, n + 1))
+     F[:n, :n] = Zd; F[:n, n] = x - Zd.sum(1); F[n, :n] = x - Zd.sum(0)
++    F = np.maximum(F, 0.0)   # EXP-017 sensitivity S: negative entries set to zero (measures renormalise by the total)
+     return F, Ad, x
+ 
+ 

@@ -1,0 +1,33 @@
+Z1. World series
+ year    AMI  alpha  AMI_23sector  alpha_23sector  services_output_share
+ 1965 1.1777 0.1748        0.5282          0.1164                 0.4179
+ 1970 1.1865 0.1746        0.5292          0.1166                 0.4312
+ 1975 1.2312 0.1756        0.5420          0.1184                 0.4265
+ 1980 1.2362 0.1742        0.5446          0.1180                 0.4275
+ 1985 1.1630 0.1694        0.5259          0.1155                 0.4756
+ 1990 1.1812 0.1679        0.5035          0.1110                 0.5043
+ 1995 1.1550 0.1644        0.4874          0.1079                 0.5343
+ 2000 1.1407 0.1630        0.4787          0.1059                 0.5573
+  Spearman over 36 years: alpha vs services share -0.91; 598-node alpha vs 23-sector alpha +0.83
+
+Z2. Shapley split of the change into margins (composition) and conditional routing
+             table    period measure   total  margins  routing
+598 region-sectors 1965-2000     AMI -0.0370   0.0002  -0.0372
+598 region-sectors 1965-2000   alpha -0.0118  -0.0020  -0.0098
+598 region-sectors 1965-1980     AMI  0.0585   0.0647  -0.0063
+598 region-sectors 1965-1980   alpha -0.0006   0.0044  -0.0050
+598 region-sectors 1980-1990     AMI -0.0550  -0.0342  -0.0208
+598 region-sectors 1980-1990   alpha -0.0063  -0.0034  -0.0030
+598 region-sectors 1990-2000     AMI -0.0405  -0.0310  -0.0094
+598 region-sectors 1990-2000   alpha -0.0048  -0.0030  -0.0018
+  23 world sectors 1965-2000     AMI -0.0495  -0.0671   0.0177
+  23 world sectors 1965-2000   alpha -0.0105  -0.0144   0.0038
+  23 world sectors 1965-1980     AMI  0.0164  -0.0070   0.0234
+  23 world sectors 1965-1980   alpha  0.0016  -0.0030   0.0046
+  23 world sectors 1980-1990     AMI -0.0411  -0.0381  -0.0030
+  23 world sectors 1980-1990   alpha -0.0069  -0.0068  -0.0001
+  23 world sectors 1990-2000     AMI -0.0248  -0.0273   0.0025
+  23 world sectors 1990-2000   alpha -0.0052  -0.0058   0.0006
+
+Z3. Volume versus price for the 598-node alpha: chained sum of annual volume and price parts, 1966-2000
+  total change -0.0118: volume +0.0107, price -0.0224

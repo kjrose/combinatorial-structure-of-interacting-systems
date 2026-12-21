@@ -1,0 +1,79 @@
+T1. Verification on all 900 tables
+  max |R2 - (SELF + RECIP + BOUND)| = 5.6e-17;  max |R2 - EXP-003 return_k2| = 1.2e-16;  max |RECIP - sum (S^2 - D^2)(1/pi_i + 1/pi_j)| = 6.1e-18
+  RECIP <= RECIP(symmetric part) in every table: True
+
+T2. Components across 283 benchmark tables (shares of R2 in brackets)
+  R2 here is UNCONDITIONAL: P(X0 = X2 = i for some industry i) under the stationary start, which may begin at the boundary;
+  the conditional return given an industrial start is R2 / pi(V) (column R2_cond_start).
+  R2     10/50/90%: 0.0453 0.0513 0.0626
+  SELF   10/50/90%: 0.0056 0.0102 0.0160   median share 0.19
+  RECIP  10/50/90%: 0.0035 0.0049 0.0074   median share 0.09
+  BOUND  10/50/90%: 0.0297 0.0351 0.0453   median share 0.72
+  Spearman with R2: SELF 0.50, RECIP 0.41, BOUND 0.58, RECIP_excess 0.07, R2_internal 0.31, R2_substochastic 0.51, R2_cond_stay 0.34, self_supply_share 0.25, manuf_share -0.09, output_hhi 0.50, aug_I 0.03, GO_over_boundary 0.48
+  signed tables (a negative cell; not probability laws) among benchmarks: 0. Medians over the 213 valid tables: R2 0.0513, SELF share 0.19, RECIP share 0.09, BOUND share 0.72; R2 / pi(V) median 0.0814
+  Spearman(BOUND, manufacturing share) = -0.46;  Spearman(SELF, self-supply share) = 0.55
+  reciprocity against strength-preserving null: median observed 0.0049, null 0.0040, excess > 0 in 94% of tables
+
+T3. Mean growth over the next three years (pp) on each standardised component, country and year effects (EXP-004 sample)
+       predictor   n  beta_3yr  se_3yr  wild_p_3yr  beta_1yr  t_1yr  q_BH_3yr
+       return_k2 155     0.063   0.222       0.776     0.182  0.411     0.913
+            SELF 155    -0.132   0.458       0.840     0.274  1.363     0.913
+           RECIP 155     0.438   0.217       0.178     0.483  1.393     0.773
+           BOUND 155    -0.056   0.231       0.756    -0.225 -0.380     0.913
+    RECIP_excess 155     0.019   0.327       0.913     0.023  0.075     0.913
+     R2_internal 149     0.094   0.303       0.780     0.120  0.317     0.913
+R2_substochastic 155     0.129   0.496       0.882     0.443  1.563     0.913
+   R2_cond_start 155    -0.020   0.185       0.899     0.083  0.176     0.913
+    R2_cond_stay 155    -0.181   0.461       0.734    -0.034 -0.085     0.913
+              R3 155     0.339   0.241       0.281     0.192  0.543     0.789
+              R4 155     0.164   0.198       0.303     0.115  0.257     0.789
+       C3_simple 155     1.804   0.448       0.022     2.097  2.294     0.248
+       C4_simple 155     1.653   0.329       0.038     2.408  2.874     0.248
+  joint model: SELF -0.280 (p 0.530), RECIP +0.458 (p 0.051), BOUND -0.150 (p 0.511)
+  with controls (self-supply share, output concentration, depth, domestic stage share, manufacturing share, AMI):
+    predictor  beta_with_controls  p_with_controls   n
+    return_k2               1.970            0.083 155
+         SELF              -0.400            0.424 155
+        RECIP               0.583            0.081 155
+        BOUND               1.054            0.551 155
+R2_cond_start               1.482            0.139 155
+           R3               0.626            0.434 155
+    C3_simple               3.378            0.000 155
+    C4_simple               3.330            0.000 155
+
+T4. Aggregation (median over benchmark tables)
+        R2    SELF   RECIP   BOUND
+23  0.0513  0.0102  0.0049  0.0351
+12  0.0680  0.0130  0.0066  0.0480
+6   0.1350  0.0241  0.0107  0.1038
+3   0.2344  0.0437  0.0112  0.1825
+  NOTE: the columns above are returns of the newly FITTED COARSE QUOTIENT chain (aggregate the table, refit the walk).
+  tables where the 3-sector quotient return is below the fine R2: 0%;  above: 100%
+  Return to the same coarse block in the ORIGINAL walk (always >= fine R2; equals the quotient return under lumpability):
+    12 blocks: median 0.0686 (quotient 0.0680); quotient minus block return: median -0.0008, range -0.0049 to +0.0002; block >= fine in 100%
+     6 blocks: median 0.1367 (quotient 0.1350); quotient minus block return: median -0.0018, range -0.0074 to +0.0003; block >= fine in 100%
+     3 blocks: median 0.2368 (quotient 0.2344); quotient minus block return: median -0.0020, range -0.0105 to +0.0019; block >= fine in 100%
+  Spearman across tables, R2 at 23 vs 3 sectors: 0.66;  RECIP 23 vs 12: 0.90
+
+T5. k-step internal returns: all walks, internal-only walks, simple cycles (median over benchmark tables)
+R1                   0.06717
+R2                   0.05128
+R3                   0.02878
+R4                   0.03611
+R2_internal_walks    0.01557
+R3_internal_walks    0.00473
+R4_internal_walks    0.00172
+C2_simple            0.00494
+C3_simple            0.00098
+C4_simple            0.00025
+
+T6. Reciprocal return in the world table, split by pair type (share of RECIP)
+ year  RECIP  domestic_share  cross_border_share  CAN_pairs_cross_border_share  CAN_USA_share_of_CAN_cross_border
+ 1965 0.0054          0.9913              0.0087                        0.0766                             0.9355
+ 1970 0.0055          0.9901              0.0099                        0.1214                             0.9697
+ 1975 0.0055          0.9875              0.0125                        0.0971                             0.9660
+ 1980 0.0057          0.9821              0.0179                        0.1842                             0.9786
+ 1985 0.0051          0.9798              0.0202                        0.2337                             0.9912
+ 1990 0.0051          0.9814              0.0186                        0.1724                             0.9772
+ 1995 0.0052          0.9768              0.0232                        0.2885                             0.9877
+ 2000 0.0057          0.9696              0.0304                        0.3045                             0.9773
