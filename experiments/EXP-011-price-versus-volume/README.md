@@ -1,6 +1,6 @@
 # EXP-011: How much of measured structural change is relative prices?
 
-**Status: complete, descriptive.**
+**Status: complete, descriptive. Revised 21 December 2026 after the review in PR #5:** the variance statistic is renamed, the covariance is reported, and the additive attribution now states its convention. The exact price–volume decomposition and the Canada results are unchanged.
 
 ## Question
 
@@ -17,24 +17,36 @@ The Long-run WIOD publishes each world table both in current prices and in previ
 
 The intervals between benchmark years are then summed. The measures are computed for each country's domestic block of the world table (25 countries; benchmark intervals exist for 24 of them).
 
+**Boundary convention.** The boundary row and column are x − (domestic row or column sums), with negative values set to zero. This is an explicit repair: a block with a negative residual is not exactly balanced after clipping. It is the same convention as EXP-006's world-table section.
+
 ## Results
 
-**Price share of the variance of change between benchmark years** (258 intervals):
+**Variance of the price and volume components of change between benchmark years** (258 intervals). The two components covary, so
 
-| Measure | Price share | Volume part has the sign of the total |
-|---|---|---|
-| Foreign share of upstream stages | **0.50** | 75% |
-| Global depth Tg | 0.49 | 71% |
-| Two-step return R2 | 0.44 | 78% |
-| Domestic depth Td | 0.33 | 74% |
-| Irreversibility | 0.30 | 75% |
-| AMI | 0.17 | 78% |
-| Relative ascendency α | 0.08 | 85% |
+var(total) = var(price) + var(volume) + 2 cov(price, volume).
 
-![Price share by measure](out/fig_price_shares.png)
+Two normalisations are reported. Neither is *the* share of the variance of total change that is due to prices, because no such unique share exists when the components covary.
 
-- **Depth and return measures are half price.** For depth, foreign share and R2, relative prices account for 30–50% of the variance of change. The price and volume parts are negatively correlated (−0.25 to −0.62), so prices partly offset volume changes.
-- **The information indices are mostly volume.** AMI and α are 83–92% volume.
+- **Component-variance ratio** = var(price) / (var(price) + var(volume)). It compares the sizes of the two components and ignores their covariance. (The first version of this README called this the "price share of the variance of change". That was wrong.)
+- **Additive attribution with an equal covariance split** = (var(price) + cov) / var(total). The volume counterpart is (var(volume) + cov) / var(total). The two sum to one, and either can be negative. Splitting the covariance equally is one convention among several.
+
+| Measure | Component-variance ratio, price | Attribution, price (equal cov split) | corr(price, volume) | Volume part has the sign of the total |
+|---|---|---|---|---|
+| Foreign share of upstream stages | 0.50 | 0.49 | −0.62 | 75% |
+| Global depth Tg | 0.49 | 0.48 | −0.37 | 71% |
+| Two-step return R2 | 0.44 | 0.42 | −0.25 | 78% |
+| Domestic depth Td | 0.33 | **0.21** | −0.43 | 74% |
+| Irreversibility | 0.30 | **0.17** | −0.43 | 75% |
+| AMI | 0.17 | 0.17 | +0.04 | 78% |
+| Relative ascendency α | 0.08 | 0.09 | +0.04 | 85% |
+
+All variance and covariance terms are in `out/X1_price_volume_variance.csv`. The identity holds to 2e-19.
+
+![Price component by measure](out/fig_price_shares.png)
+
+- **Foreign share, global depth and R2 have price components as large as their volume components.** Both normalisations put prices at 42–50%.
+- **For domestic depth and irreversibility, the normalisation matters.** The negative covariance offsets much of the price component, so the attribution falls to 17–21%.
+- **AMI and α are mostly volume** under both normalisations: price 8–17%.
 
 **Canada 1990 → 1995** (sum of annual parts):
 
@@ -50,7 +62,7 @@ Canada's early-1990s shift towards foreign upstream stages is **mostly volume, n
 
 ## Interpretation and limits
 
-- Any statement in the notes about trends in depth or foreign stage share should say which price basis it uses. Half of the variance in such trends can be relative prices.
+- Any statement in the notes about trends in depth or foreign stage share should say which price basis it uses. For global depth and foreign stage share, the price component of change is about as large as the volume component under either normalisation.
 - The previous-year-price tables come from the database's own deflation. Double deflation has known aggregation problems (Dietzenbacher & Hoen 1998, 1999), so the volume part inherits whatever error the deflators carry.
 - The world-table domestic blocks are not identical to the national tables of EXP-001. They agree in level but not exactly.
 
@@ -61,10 +73,11 @@ Canada's early-1990s shift towards foreign upstream stages is **mostly volume, n
   - national tables, used only for the benchmark-year list
   - Not committed.
 - **Run:** `python3 exp011.py wiot_cur.parquet wiot_pyp.parquet lr_wiod_niot_final.csv out`, then `python3 figures.py out`, then `python3 test_exp011.py`. It is deterministic.
-- **Outputs:** `annual_decomposition.csv`, `benchmark_interval_decomposition.csv`, `X1_price_shares.csv`, `exp011_log.txt`, `fig_price_shares.png`.
+- **Outputs:** `annual_decomposition.csv`, `benchmark_interval_decomposition.csv`, `X1_price_volume_variance.csv` (replaces `X1_price_shares.csv`), `exp011_log.txt`, `fig_price_shares.png`.
 - **Tests:**
   - total = volume + price, exactly, for every row
-  - price shares lie in [0, 1]
+  - var(total) = var(price) + var(volume) + 2 cov, and the equal-split attributions sum to one
+  - a simulated example in which the component-variance ratio differs from any share of var(total)
   - depth is invariant to a uniform rescaling of all prices, so the price part reflects relative prices only
 
 ## Literature

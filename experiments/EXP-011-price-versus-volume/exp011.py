@@ -67,15 +67,24 @@ if __name__ == '__main__':
             for k, gk in sub.groupby('measure'):
                 iv.append(dict(country=c, from_year=s, to_year=t, measure=k, total=gk.total.sum(), volume=gk.volume.sum(), price=gk.price.sum()))
     I = pd.DataFrame(iv); I.to_csv(f'{out}/benchmark_interval_decomposition.csv', index=False)
-    say('X1. Between consecutive benchmark years: share of the variance of total change attributable to prices')
-    say('    price_share = var(price) / (var(price) + var(volume)); sign_agree = share of intervals where the volume part has the sign of the total')
+    say('X1. Between consecutive benchmark years: variance of the price and volume components of change')
+    say('    component_variance_ratio_price = var(price) / (var(price) + var(volume)): a NORMALISED COMPONENT-VARIANCE RATIO.')
+    say('    It is not a share of var(total), because var(total) = var(price) + var(volume) + 2 cov(price, volume) and the')
+    say('    covariance is not zero. The additive attribution below splits the covariance equally (one convention among several):')
+    say('    contrib_price = (var(price) + cov) / var(total), contrib_volume = (var(volume) + cov) / var(total); they sum to one and')
+    say('    either can be negative. sign_agree = share of intervals where the volume part has the sign of the total.')
     rows = []
     for k, g in I.groupby('measure'):
-        vp, vv = g.price.var(), g.volume.var()
-        rows.append(dict(measure=k, intervals=len(g), price_share=vp / (vp + vv), corr_price_volume=g.price.corr(g.volume),
-                         sign_agree=float((np.sign(g.volume) == np.sign(g.total)).mean()),
+        vp, vv, vt, cv = g.price.var(), g.volume.var(), g.total.var(), g.price.cov(g.volume)
+        rows.append(dict(measure=k, intervals=len(g), var_total=vt, var_price=vp, var_volume=vv, cov_price_volume=cv,
+                         identity_error=vt - (vp + vv + 2 * cv), component_variance_ratio_price=vp / (vp + vv),
+                         contrib_price_equal_cov_split=(vp + cv) / vt, contrib_volume_equal_cov_split=(vv + cv) / vt,
+                         corr_price_volume=g.price.corr(g.volume), sign_agree=float((np.sign(g.volume) == np.sign(g.total)).mean()),
                          median_abs_total=g.total.abs().median(), median_abs_price=g.price.abs().median()))
-    X1 = pd.DataFrame(rows); say(X1.round(3).to_string(index=False)); X1.to_csv(f'{out}/X1_price_shares.csv', index=False)
+    X1 = pd.DataFrame(rows)
+    say(X1.drop(columns=['var_total', 'var_price', 'var_volume', 'cov_price_volume', 'identity_error']).round(3).to_string(index=False))
+    say(f'    max |var(total) - var(price) - var(volume) - 2 cov| = {X1.identity_error.abs().max():.2e}')
+    X1.to_csv(f'{out}/X1_price_volume_variance.csv', index=False)
     say('\nX2. Canada between benchmark years')
     say(I[I.country == 'CAN'].pivot_table(index=['from_year', 'to_year'], columns='measure', values=['volume', 'price']).round(4).to_string())
     open(f'{out}/exp011_log.txt', 'w').write('\n'.join(log))
