@@ -7,7 +7,16 @@
 EXP-004 found two associations in the Long-run WIOD national tables for 1965–2000, with country and year fixed effects:
 
 - **H1.** A higher two-step return probability R2 went with faster mean growth over the next three years: β = +0.825 pp per s.d., wild cluster p = 0.008.
-- **H2.** A rise in average mutual information (ΔAMI) went with faster growth the next year: β = +0.445 pp per s.d., p = 0.004.
+- **H2.** A rise in average mutual information (ΔAMI) went with faster growth the next year: β = +0.445 pp per s.d., wild cluster bootstrap p = 0.028.
+
+EXP-004 reported three p-values for each, from different inference conventions. They should not be mixed:
+
+| | Cluster-robust t (CR1, 24 clusters) | Wild cluster bootstrap (Rademacher, null imposed) | Within-country permutation |
+|---|---|---|---|
+| H1 (R2 → 3-year growth) | 0.002 | 0.008 | 0.004 |
+| H2 (ΔAMI → next-year growth) | 0.002 | **0.028** | 0.026 |
+
+*Erratum (21 December 2026, review in PR #5).* The first version of this README and of PR #4 gave H2's discovery p as 0.004. That value is not H2's under any of EXP-004's conventions; it is H1's permutation p. The wild cluster bootstrap p, which matches the convention of the primary test here, is 0.028. The protocol (PROTOCOL.md) does not cite a discovery p-value and is unchanged. The replication verdicts do not depend on this.
 
 Both came from a search over many indices and lags, so both could be false positives. This experiment tests them on data the search never saw: the WIOD 2016 release, 43 countries, 2000–2014. The test follows a protocol written before the data were downloaded.
 
@@ -69,7 +78,8 @@ The country-trend result matters for interpreting H1. Once each country has its 
 
 ## Exploratory (not in the protocol)
 
-- **Simple 3-cycles.** In the discovery data, EXP-006 found the simple 3-cycle statistic C3 predicting 3-year growth at +2.09 (p 0.015). Here it is **−0.88 (p 0.054)** for 3-year growth and −0.89 (p 0.048) for 1-year growth. This is a contrary result, not a replication. C4 is −0.69 and −0.79 (n.s.). R2 conditioned on a start inside the economy is +1.03 (n.s.).
+- **Signed tables.** The primary (23-sector, import-proportional) version used no table with a negative cell: the 8 that had one failed the section 6 check and were excluded. The discovery data in EXP-004 did include signed tables (70 of the 283 Long-run WIOD benchmark tables have a negative cell; see EXP-008). This is a difference between the two samples, recorded here and not tested, because re-estimating the discovery regressions on a new sample would be a post-hoc search.
+- **Simple 3-cycles.** In the discovery data, EXP-006 found the simple 3-cycle statistic C3 predicting 3-year growth at +2.09 (p 0.015). Here it is **−0.88 (p 0.054)** for 3-year growth and −0.89 (p 0.048) for 1-year growth. This is a contrary result, not a replication. C4 is −0.69 and −0.79 (n.s.). R2 / π(V), the return conditional on an industrial start (R2 itself is unconditional under the stationary start, see EXP-006), is +1.03 (n.s.).
 - **Initial productivity.** In a model with year effects only, initial log value added per worker is +0.60 (p 0.015). See *Deviations*.
 
 These were looked at after the primary results and are hypotheses for a future protocol, not findings.
