@@ -1,6 +1,6 @@
 # EXP-010: Origin clutters on the world table
 
-**Status: complete. The result depends on modelling assumptions.** At this resolution the clutter is almost degenerate, and its cross-border findings depend strongly on thresholds.
+**Status: complete. The result depends on modelling assumptions. Revised 21 December 2026 after the review in PR #5:** the reliability calculation was wrong and has been replaced by an exact one. At this resolution the clutter is almost degenerate, and its cross-border findings depend strongly on thresholds.
 
 ## Question
 
@@ -19,7 +19,16 @@ From this:
 
 - **Minimum failure set size** = the smallest number of qualifying origins of any essential product.
 - **US single point of failure (SPOF)** = the US is the only qualifying origin of some essential product.
-- **Reliability** = Π_p (1 − q^{k_p}), with independent origin failures at q = 0.05.
+- **Reliability** under one failure law: each origin **country** fails independently with probability q = 0.05. There is one event per country, shared by every product it supplies. j survives if no minimal failure set has all its countries failed. Let 𝒞 be the inclusion-minimal family of qualifying-origin sets, with duplicates and supersets removed. Then
+
+  R = Σ_{𝒥 ⊆ 𝒞} (−1)^{|𝒥|} q^{|⋃𝒥|}.
+
+  It is computed exactly by memoized deletion/contraction on countries (`exact_reliability`). It is checked against the closed inclusion–exclusion form and exhaustive enumeration on 400 random instances, and against hand-computed cases: identical sets, nested sets, overlapping sets, and the empty family and the empty set.
+- **Empty qualifying sets.** An essential product bought so diffusely that no origin reaches ε_o has no qualifying origin. Under the model as stated, j would then be infeasible even with no failures. That is an artefact of the threshold, so such buyers are flagged (`n_products_no_qualifying_origin`) and excluded from the failure-size and reliability summaries, with their output share reported. There are none at the default thresholds (every buyer and year), and none for Canada in 1990 and 1995 at any of the nine threshold settings.
+
+**Correction.** The first version computed Π_p (1 − q^{|O_p|}), which treats the availability of different products as independent. Independent country failures do not imply that. Two essential products both sourced only from the US survive with probability 1 − q, not (1 − q)². The old value is kept as `reliability_product_formula` for comparison only.
+
+This is a reliability of the **assumed** substitution model. It says nothing about real suppliers' flexibility, which input-output tables do not identify (NR-004).
 
 ## Results
 
@@ -38,6 +47,13 @@ From this:
 ![US as single qualifying origin](out/fig_us_single_origin.png)
 
 - **Mexico:** under 2.5% in every year at both thresholds.
+- **Reliability (corrected).** Over 21,528 buyer-years:
+  - The minimal failure family is a single set in 95%; the median is 1 and the maximum 5.
+  - That single set is usually {home country}, so exact reliability is almost exactly 1 − q. Country-year means range from 0.935 to 0.958, and the overall mean is 0.950.
+  - Canada: 0.951 (1990), 0.950 (1995), 0.944 (2000).
+  - The old product formula gave 0.73 to 0.92, with an apparent spread across countries and years. That spread came from counting the home country once per essential product. The mean overstatement of failure is 0.139, and 99% of buyer-years are affected.
+  - **Under this model, reliability carries no information beyond the minimum failure size and the single-origin indicators.**
+- **Unchanged.** Minimum failure sizes, single-point-of-failure shares, the threshold sensitivity table and the figure never used the product formula. Re-running reproduced them exactly.
 
 ## Interpretation
 
@@ -53,9 +69,17 @@ From this:
 - **Outputs:**
   - `industry_year.csv`: every buyer region-sector and year
   - `country_year.csv`, `world_year.csv`
-  - `canada_sensitivity.csv`: a 3 × 3 threshold grid
+  - `canada_sensitivity.csv`: a 3 × 3 threshold grid, now including exact reliability and the share of output with no qualifying origin
   - `fig_series.csv`, `fig_us_single_origin.png`
-- **Tests:** a hand-built two-region world, checking that a single foreign origin is detected, the reliability formula, and how the qualifying threshold changes the failure set size.
+- **Tests** (`test_exp010.py`):
+  - the review's shared-origin counterexample
+  - duplicates and supersets
+  - overlapping sets in closed form
+  - the empty family and the empty set
+  - 400 random instances against enumeration and inclusion–exclusion
+  - a hand-built two-region world
+  - how the qualifying threshold changes the failure set size
+  - empty qualifying sets are flagged, not scored
 
 ## Literature
 
