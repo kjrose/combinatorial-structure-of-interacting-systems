@@ -1,0 +1,48 @@
+W1. Consecutive measured tables: change and predictive persistence by gap
+       js         persistence        
+    count  median       count  median
+gap                                  
+1     212  0.0005         213  0.9983
+2       2  0.0007           2  0.9979
+3       4  0.0061           4  0.9716
+4       1  0.0019           1  0.9931
+5      23  0.0069          21  0.9829
+6       4  0.0263           4  0.8705
+8       1  0.0049           1  0.9920
+10      0     NaN           0     NaN
+11      1  0.0213           1  0.8854
+12      1  0.0478           1  0.6137
+15      1  0.0474           1  0.8410
+
+W2. Annual pairs (219, 24 countries): median JS 0.00054; median persistence 0.998; 10th percentile 0.991
+
+W3. Canada 1990 -> 1995 against other pairs with a gap of 4-6 years
+  all 4-6-year pairs (n = 27): Canada JS 0.0225 is above 81% of them; persistence 0.810 is below 93% of them
+  pairs crossing 1995 with a source change (n = 8): Canada JS 0.0225 is above 75% of them; persistence 0.810 is below 88% of them
+  pairs within one source (n = 19): Canada JS 0.0225 is above 84% of them; persistence 0.810 is below 95% of them
+  Canada, all consecutive benchmark pairs:
+ from_year  to_year     js  persistence  same_source
+      1971     1976 0.0028       0.9933         True
+      1976     1981 0.0032       0.9916         True
+      1981     1986 0.0065       0.9955         True
+      1986     1990 0.0019       0.9931         True
+      1990     1995 0.0225       0.8098        False
+      1995     1996 0.0004       0.9990         True
+      1996     1997 0.0003       0.9987         True
+      1997     1998 0.0006       0.9978         True
+      1998     1999 0.0010       0.9931         True
+      1999     2000 0.0017       0.9970         True
+
+W4. Is the source change itself a large structural jump? JS for gap-5 pairs, by whether the source changes
+                count     50%     max
+same_source                          
+same source      16.0  0.0058  0.0234
+source changes    7.0  0.0141  0.0494
+
+W5. Annual change across the US series (every year measured): largest five JS jumps
+ from_year  to_year      js  persistence
+      1979     1980 0.00175      0.99409
+      1973     1974 0.00146      0.99900
+      1996     1997 0.00145      0.98743
+      1981     1982 0.00134      0.99672
+      1982     1983 0.00126      0.99609
