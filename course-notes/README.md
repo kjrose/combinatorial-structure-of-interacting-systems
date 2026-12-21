@@ -11,7 +11,7 @@ Established results, explanatory derivations and research-specific applications 
 | [CN-001 — Clutters, blockers, and minimum failure sets](CN-001-clutters-and-blockers/README.md) | Antichains, blockers and their involution, monotone Boolean functions, Edmonds–Fulkerson bottleneck duality, deletion and contraction, packing/covering LPs, Kőnig's theorem, odd cycles, reliability, exercises | [NR-004](../negative-results/NR-004-production-flexibility/README.md), [production clutters](../production-clutters/README.md) | Working teaching note |
 | [CN-002 — Probability, entropy, relative entropy and mutual information](CN-002-entropy-and-information/README.md) | Entropy, KL, chain rules, data processing, Pinsker, variational principles, AMI, log prediction, finance, free energy and twelve exercises | NR-001–003, R-001–003 | Working teaching note |
 | [CN-003 — Convexity, linear programming and production possibilities](CN-003-convexity-and-production/README.md) | Cones, supporting prices, duality, complementary slackness, transportation polytopes and five solved exercises | NR-002, NR-004, [R-005](../results/R-005-production-clutter-geometry/README.md) | Working teaching note |
-| CN-004 — Markov chains and network dynamics | Stationarity, return times, lumpability, spectral relaxation and time reversal | NR-001, NR-003, R-002 | Planned |
+| [CN-004 — Markov chains and network dynamics](CN-004-markov-chains-and-network-dynamics/README.md) | Stationarity, first returns, endpoint information, return decomposition, boundary conventions, lumpability, artificial cycles, time reversal, spectral relaxation and seven solved exercises | NR-001, NR-003, R-002, [EXP-003](../experiments/EXP-003-information-indices-real-tables/README.md), [EXP-004](../experiments/EXP-004-ami-and-growth/README.md) | Working teaching note |
 | CN-005 — Mathematical finance and information thermodynamics | Log-optimal contingent allocation, value of information, Gibbs distributions, free energy and entropy production; state functions versus process quantities | [R-001](../results/R-001-information-and-log-growth/README.md), [R-002](../results/R-002-correlation-free-energy/README.md) | Planned |
 | CN-006 — Leontief systems and nonnegative matrices | Input–output conventions, resolvents, Perron–Frobenius theory, linkages and domestic/global blocks | [R-004](../results/R-004-dual-trophic-structure/README.md) | Planned |
 
@@ -26,6 +26,6 @@ xelatex CN-001.tex
 xelatex CN-001.tex
 ```
 
-The course notes can be built and distributed as individual PDFs; no proprietary tools are required. For CN-001 through CN-003, optional `python3 check.py` illustrates the definitions, examples and exercises with exact or numerical arithmetic. For the other notes, substitute `CN-002.tex` or `CN-003.tex` in the build commands. The proofs themselves are in the notes.
+The course notes can be built and distributed as individual PDFs; no proprietary tools are required. For CN-001 through CN-004, optional `python3 check.py` illustrates the definitions, examples and exercises with exact or numerical arithmetic. For the other notes, substitute `CN-002.tex`, `CN-003.tex` or `CN-004.tex` in the build commands. The proofs themselves are in the notes.
 
 Teaching notes are working documents and will be corrected or expanded as the programme develops.
