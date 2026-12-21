@@ -1,6 +1,6 @@
 # Proposed roadmap additions from EXP-005 to EXP-012
 
-21 December 2026. This is a proposal for review. It does not edit [ROADMAP.md](../ROADMAP.md). Each item below names the roadmap section it would go under. Accept, change or reject each one separately.
+21 December 2026, revised the same day after the review in PR #5. This is a proposal for review. It does not edit [ROADMAP.md](../ROADMAP.md). Each item below names the roadmap section it would go under. Accept, change or reject each one separately.
 
 ## What changes in status
 
@@ -19,7 +19,7 @@
 1. **Price basis and resolution clause.** Any claim about a *trend* in AMI or α should state the price basis and the resolution. Reasons:
    - The world-table fall in α is a relative-price effect: in volume terms α rose (EXP-012).
    - Its cause is composition at 23 sectors and a mix of composition and routing at 598 nodes (EXP-012).
-   - Up to half the variance of change in depth measures is price (EXP-011).
+   - For global depth and foreign stage share the price component of change is as large as the volume component; there is no unique variance share because the components covary (EXP-011).
 2. **Formal aggregation statement for α** (candidate positive result for NR-002 or NR-003). When does coarse-graining raise or lower α, and can the margins/routing Shapley split be bounded? EXP-012 gives two real tables where the answers disagree.
 3. **Persistence as a base rate.** Year-to-year predictive persistence of routing is 0.998 (EXP-008). Any proposed structural "signal" should be compared against this.
 
@@ -64,6 +64,8 @@
 
 ### §7 Research sequence and standards
 
+0. **Validate before computing.** Any information index, divergence or walk probability is computed only on tables that are non-negative and normalised. Signed tables are excluded or repaired by a documented rule, and exclusions are reported (EXP-008, revised after the PR #5 review).
+
 12. **Pre-registration for every growth or forecasting claim**, following the EXP-005 template:
     - a dated protocol committed before the data are downloaded
     - a fixed primary test and verdict rules
@@ -78,3 +80,4 @@
 - **EXP-014.** Gradient share and irreversibility on WIOD 2016, where there is no source break, with a protocol written first if any growth or forecasting claim is tested.
 - **EXP-015.** Power simulation for structural-growth replications.
 - **EXP-016.** A third-dataset replication on OECD ICIO 1995–2020 with external real value-added growth, under its own protocol. H1 would include country trends in the primary model, because EXP-005 showed they matter.
+- **EXP-017.** Validation pass over EXP-003, EXP-004, EXP-006 and EXP-007. 70 of the 283 Long-run WIOD benchmark tables (every Japanese table 1970–2000, and others) have a negative boundary cell, and these experiments computed information indices on them with negative cells masked out of log sums (EXP-008). Recompute their *descriptive* results on valid tables, and with a documented repair as a sensitivity check. Do not re-estimate the growth regressions as a new test: they have already failed replication.
