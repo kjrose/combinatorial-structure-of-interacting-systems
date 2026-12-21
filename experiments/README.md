@@ -5,6 +5,7 @@ Keep executable counterexamples beside their research notes. Cross-cutting simul
 ## Available checks
 
 - [NR-001: AMI and cascade loss](../negative-results/NR-001-ami-and-cascade-loss/check.py) — Python 3, standard library only.
+- [EXP-001: Domestic and total production depth in the Long-run WIOD national tables](EXP-001-lrwiod-national-depth/README.md) — Python 3 with numpy, pandas and matplotlib; needs `lr_wiod_niot_final.csv` from doi:10.34894/A7AXDN. Supports R-004, NR-002, NR-003 and NR-004.
 
 From the repository root:
 
