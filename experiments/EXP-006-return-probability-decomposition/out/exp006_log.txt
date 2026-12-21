@@ -1,0 +1,71 @@
+T1. Verification on all 900 tables
+  max |R2 - (SELF + RECIP + BOUND)| = 5.6e-17;  max |R2 - EXP-003 return_k2| = 1.1e-16;  max |RECIP - sum (S^2 - D^2)(1/pi_i + 1/pi_j)| = 6.9e-18
+  RECIP <= RECIP(symmetric part) in every table: True
+
+T2. Components across 283 benchmark tables (shares of R2 in brackets)
+  R2     10/50/90%: 0.0457 0.0524 0.0620
+  SELF   10/50/90%: 0.0058 0.0111 0.0225   median share 0.21
+  RECIP  10/50/90%: 0.0035 0.0049 0.0074   median share 0.09
+  BOUND  10/50/90%: 0.0268 0.0342 0.0434   median share 0.69
+  Spearman with R2: SELF 0.54, RECIP 0.35, BOUND 0.34, RECIP_excess 0.14, R2_internal 0.36, R2_substochastic 0.56, R2_cond_stay 0.40, self_supply_share 0.28, manuf_share 0.05, output_hhi 0.25, aug_I 0.23, GO_over_boundary 0.47
+  Spearman(BOUND, manufacturing share) = -0.63;  Spearman(SELF, self-supply share) = 0.58
+  reciprocity against strength-preserving null: median observed 0.0049, null 0.0040, excess > 0 in 95% of tables
+
+T3. Mean growth over the next three years (pp) on each standardised component, country and year effects (EXP-004 sample)
+       predictor   n  beta_3yr  se_3yr  wild_p_3yr  beta_1yr  t_1yr  q_BH_3yr
+       return_k2 210     0.825   0.239       0.008     0.602  2.134     0.052
+            SELF 210     1.204   0.512       0.135     0.690  1.241     0.220
+           RECIP 210     0.484   0.349       0.208     0.129  0.351     0.300
+           BOUND 210    -0.173   0.431       0.670     0.031  0.078     0.725
+    RECIP_excess 210     0.001   0.458       0.998    -0.303 -0.825     0.998
+     R2_internal 198     0.526   0.462       0.324     0.185  0.450     0.383
+R2_substochastic 210     1.239   0.470       0.079     0.606  1.025     0.147
+   R2_cond_start 210     0.556   0.184       0.007     0.440  2.121     0.052
+    R2_cond_stay 210     0.623   0.458       0.232     0.217  0.434     0.302
+              R3 210     0.989   0.290       0.016     0.764  2.632     0.052
+              R4 210     0.509   0.175       0.052     0.519  3.067     0.112
+       C3_simple 210     2.089   0.458       0.015     1.556  3.010     0.052
+       C4_simple 210     1.576   0.338       0.025     1.199  3.069     0.066
+  joint model: SELF +1.410 (p 0.001), RECIP +0.385 (p 0.166), BOUND +0.523 (p 0.089)
+  with controls (self-supply share, output concentration, depth, domestic stage share, manufacturing share, AMI):
+    predictor  beta_with_controls  p_with_controls   n
+    return_k2               1.251            0.337 210
+         SELF               2.262            0.004 210
+        RECIP              -0.236            0.414 210
+        BOUND              -0.217            0.901 210
+R2_cond_start               0.507            0.664 210
+           R3               1.437            0.002 210
+    C3_simple               2.914            0.000 210
+    C4_simple               2.551            0.000 210
+
+T4. Aggregation (median over benchmark tables)
+        R2    SELF   RECIP   BOUND
+23  0.0524  0.0111  0.0049  0.0342
+12  0.0691  0.0140  0.0069  0.0466
+6   0.1433  0.0264  0.0114  0.1021
+3   0.2366  0.0471  0.0123  0.1800
+  tables where aggregating to 3 sectors LOWERS R2: 0%;  raises: 100%
+  Spearman across tables, R2 at 23 vs 3 sectors: 0.67;  RECIP 23 vs 12: 0.88
+
+T5. k-step internal returns: all walks, internal-only walks, simple cycles (median over benchmark tables)
+R1                   0.06944
+R2                   0.05241
+R3                   0.02929
+R4                   0.03547
+R2_internal_walks    0.01623
+R3_internal_walks    0.00506
+R4_internal_walks    0.00184
+C2_simple            0.00491
+C3_simple            0.00102
+C4_simple            0.00028
+
+T6. Reciprocal return in the world table, split by pair type (share of RECIP)
+ year  RECIP  domestic_share  cross_border_share  CAN_pairs_cross_border_share  CAN_USA_share_of_CAN_cross_border
+ 1965 0.0054          0.9913              0.0087                        0.0766                             0.9355
+ 1970 0.0055          0.9901              0.0099                        0.1214                             0.9697
+ 1975 0.0055          0.9875              0.0125                        0.0971                             0.9660
+ 1980 0.0057          0.9821              0.0179                        0.1842                             0.9786
+ 1985 0.0051          0.9798              0.0202                        0.2337                             0.9912
+ 1990 0.0051          0.9814              0.0186                        0.1724                             0.9772
+ 1995 0.0052          0.9768              0.0232                        0.2885                             0.9877
+ 2000 0.0057          0.9696              0.0304                        0.3045                             0.9773
