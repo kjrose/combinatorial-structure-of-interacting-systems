@@ -2,6 +2,8 @@
 
 Experiment following [EXP-003](../EXP-003-information-indices-real-tables/README.md). Working draft, 21 December 2026.
 
+**Later data-validity audit ([EXP-017](../EXP-017-data-validity-audit/README.md)).** These are the historical discovery results (version A). Restricting the same pipeline to finite nonnegative augmented tables with positive total yields 193 country-years from 19 countries. H1 (return → three-year growth) falls from +0.825 (wild p 0.008) to +0.063 (p 0.768); H2 (AMI change → next-year growth) falls from +0.445 (p 0.028) to +0.192 (p 0.307). Both are **qualified**, not established effects; no regression survives BH (minimum q 0.509), so the historical four-survivor claim is withdrawn. The specific zero-clipping repair nearly reproduces A. Common-scale coefficients also attenuate. The eligible-sample AMI-level permutation p=0.001 is not a finding (designated wild p=0.317). EXP-005's pre-registered failed replication is unchanged. Read the audit before using any historical discovery claim below; its post-review raw-data recheck remains pending.
+
 ## Question
 
 The author recalls a correlation, suggestive but not conclusive, between AMI and the following year's change in GDP in the original mesoeconomic work. With 25 countries and 36 years now available, this experiment asks whether any such signal exists, and whether it survives the corrections a panel of this kind needs: shared time trends, country differences, clustered errors and multiple testing. It also runs a principal component analysis of the structural indices from EXP-001 and EXP-003.
