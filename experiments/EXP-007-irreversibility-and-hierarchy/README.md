@@ -25,6 +25,8 @@ It then asks whether either is a new dimension or a re-expression of indices the
 1. **A balanced augmented table has no gradient part.** Every node's inflow equals its outflow, so the net flow D has zero divergence, and on the complete graph the least-squares potential is h = row means of D = 0. Hierarchy therefore cannot be measured on the augmented table. All hierarchy results below use the **internal** n × n block. The largest gradient share over 900 augmented tables is 1.3e-31.
 2. **Irreversibility is monotone.** It falls along 23 → 12 → 6 → 3 sectors in all 900 tables. Medians: 0.1327, 0.0851, 0.0385, 0.0163.
 
+**Signed tables (added after the review in PR #5).** 222 of the 900 tables, including 70 of the 283 benchmarks, have a negative cell (EXP-008). For those tables the irreversibility number is not a divergence of a probability law, because negative cells were dropped from the log sums. The monotonicity statement is a theorem only for the 678 valid tables. It also happened to hold numerically for the signed ones, which proves nothing about them. Identity 1 is algebraic and holds for signed tables too. The descriptive results below include signed tables and are scheduled for a validation pass (proposed EXP-017).
+
 `test_exp007.py` also checks that:
 
 - the measure is zero exactly for symmetric tables and bounded by 2 log 2
