@@ -2,6 +2,8 @@
 
 **Status: complete, exploratory.** These are descriptive measures. The growth regressions found nothing.
 
+**Later data-validity audit ([EXP-017](../EXP-017-data-validity-audit/README.md)).** The probability interpretations below require valid nonnegative probability laws. On 678 eligible national tables, the monotonicity theorem and the null growth result survive; irreversibility remains largely redundant (R² 0.95), while internal gradient share is less distinct than originally reported (R² 0.27 → 0.40, qualified). MacKay incoherence R² changes from 0.78 to 0.85. The 1990–95 country comparisons shrink from 16 to 11; Canada's values are unchanged. The historical results are preserved as A outputs, not valid divergences on signed tables. See EXP-017 for the completed disposition ledger and post-review recheck status.
+
 ## Question
 
 NR-002 treats a table as a joint distribution, and its indices ignore direction. A table that is symmetric (P = Pᵀ) has no direction at all. This experiment measures two things:
