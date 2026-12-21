@@ -3,30 +3,30 @@ each row names its source. python3 claims.py out"""
 import sys, pandas as pd
 C = [
  # experiment, claim, kind, A, B, S, class, note, source
- ('EXP-003', 'alpha = eta/(2 - eta) on balanced tables (max error)', 'identity', '5.6e-17', '5.6e-17', '1.9e-4', 'survives', 'Algebraic for balanced tables, signed or not. The S repair breaks balance, so the identity fails slightly there; this is expected.', 'exp003_log N5'),
- ('EXP-003', 'Extensive indices measure size: Spearman(ascendency, T)', 'correlation', 0.994, 0.997, None, 'survives', '', 'exp003_log N0'),
- ('EXP-003', 'Spearman(alpha, AMI)', 'correlation', 0.942, 0.918, None, 'survives', '', 'exp003_log N0'),
- ('EXP-003', 'Convention matters: Spearman(AMI internal, AMI augmented)', 'correlation', 0.838, 0.788, None, 'survives', '', 'exp003_log N0'),
+ ('EXP-003', 'alpha = eta/(2 - eta) on balanced tables (max error)', 'identity', '5.6e-17', '5.6e-17', '1.9e-4', 'survives', 'Identity on balanced probability tables; values on signed inputs are historical computations, not probability identities. The S repair breaks balance, so the identity fails slightly there; this is expected.', 'exp003_log N5'),
+ ('EXP-003', 'Extensive indices measure size: Spearman(ascendency, T)', 'correlation', 0.994, 0.997, 0.994, 'survives', '', 'exp003_log N0'),
+ ('EXP-003', 'Spearman(alpha, AMI)', 'correlation', 0.942, 0.918, 0.944, 'survives', '', 'exp003_log N0'),
+ ('EXP-003', 'Convention matters: Spearman(AMI internal, AMI augmented)', 'correlation', 0.838, 0.788, 0.839, 'survives', '', 'exp003_log N0'),
  ('EXP-003', 'Median one-step AMI over benchmarks', 'level', 0.4927, 0.4823, 0.4927, 'survives', '', 'exp003_log N1'),
- ('EXP-003', 'Median second eigenvalue (walks mix quickly)', 'level', 0.596, 0.619, None, 'survives', '', 'exp003_log N1'),
- ('EXP-003', 'Return probability nearly unrelated to AMI: Spearman(AMI_k1, return_k2)', 'correlation', 0.230, 0.028, None, 'qualified', 'Outside the 0.10 tolerance. Same direction; the "nearly unrelated" reading becomes stronger.', 'exp003_log N1'),
- ('EXP-003', 'Mean depth predicts linear extraction loss out of sample (LOCO R2, HEM)', 'R2', 0.933, 0.951, None, 'survives', '', 'N3_loco_r2.csv'),
- ('EXP-003', 'No information index predicts either loss rule (largest LOCO R2 of any information index)', 'R2', 0.038, 0.092, None, 'survives', 'Overhead on HEM falls from -0.32 to -2.27; still no predictive value.', 'N3_loco_r2.csv'),
- ('EXP-003', 'Nothing predicts the threshold cascade, including depth and spectral measures (largest LOCO R2, CASC(0.3))', 'R2', 0.081, 0.179, None, 'survives', 'Within tolerance (+0.098), but the spectral radius reaches 0.18 on the eligible sample: weak, not zero.', 'N3_loco_r2.csv'),
- ('EXP-003', 'Within-country Spearman of AMI with CASC(0.2)', 'correlation', 0.57, 0.52, None, 'survives', 'Relative ascendency 0.55 -> 0.50; overhead -0.59 -> -0.54.', 'exp003_log N2'),
- ('EXP-003', 'Canada: largest fall in domestic stage share 1990-95', 'rank', '1 of 16', '1 of 11', None, 'qualified', 'Still the largest, but among 11 countries: JPN, KOR, ITA, TWN and BEL leave.', 'N6_change_1990_1995.csv'),
- ('EXP-003', 'Canada ranks mid-table on AMI change 1990-95', 'rank', '8 of 16', '6 of 11', None, 'qualified', 'Still mid-table; scope changes.', 'exp003_log N6'),
- ('EXP-003', 'Spearman(change in AMI, change in domestic share) across countries 1990-95', 'correlation', -0.52, -0.60, None, 'survives', '', 'exp003_log N6'),
- ('EXP-003', 'World relative ascendency falls 1965-2000', 'level', '0.175 -> 0.163', 'unchanged', 'unchanged', 'survives', 'World tables not affected: clipped mass <= 0.013% of flow in every year (world_clipping.csv).', 'world_clipping.csv'),
+ ('EXP-003', 'Median second eigenvalue (walks mix quickly)', 'level', 0.596, 0.619, 0.5961, 'survives', '', 'exp003_log N1'),
+ ('EXP-003', 'Return probability nearly unrelated to AMI: Spearman(AMI_k1, return_k2)', 'correlation', 0.230, 0.028, 0.230, 'qualified', 'Outside the 0.10 tolerance. Same direction; the "nearly unrelated" reading becomes stronger.', 'exp003_log N1'),
+ ('EXP-003', 'Mean depth predicts linear extraction loss out of sample (LOCO R2, HEM)', 'R2', 0.933, 0.951, 0.933, 'survives', '', 'N3_loco_r2.csv'),
+ ('EXP-003', 'No information index predicts either loss rule (largest LOCO R2 of any information index)', 'R2', 0.038, 0.092, 0.039, 'survives', 'Overhead on HEM falls from -0.32 to -2.27; still no predictive value.', 'N3_loco_r2.csv'),
+ ('EXP-003', 'Nothing predicts the threshold cascade, including depth and spectral measures (largest LOCO R2, CASC(0.3))', 'R2', 0.081, 0.179, 0.084, 'survives', 'Within tolerance (+0.098), but the spectral radius reaches 0.18 on the eligible sample: weak, not zero.', 'N3_loco_r2.csv'),
+ ('EXP-003', 'Within-country Spearman of AMI with CASC(0.2)', 'correlation', 0.57, 0.52, 0.58, 'survives', 'Relative ascendency 0.55 -> 0.50; overhead -0.59 -> -0.54.', 'exp003_log N2'),
+ ('EXP-003', 'Canada: largest fall in domestic stage share 1990-95', 'rank', '1 of 16', '1 of 11', '1 of 16', 'qualified', 'Still the largest, but among 11 countries: JPN, KOR, ITA, TWN and BEL leave.', 'N6_change_1990_1995.csv'),
+ ('EXP-003', 'Canada ranks mid-table on AMI change 1990-95', 'rank', '8 of 16', '6 of 11', '8 of 16', 'qualified', 'Still mid-table; scope changes.', 'exp003_log N6'),
+ ('EXP-003', 'Spearman(change in AMI, change in domestic share) across countries 1990-95', 'correlation', -0.52, -0.60, -0.52, 'qualified', 'Direction and tolerance unchanged; the comparison now covers 11 rather than 16 countries.', 'exp003_log N6'),
+ ('EXP-003', 'World relative ascendency falls 1965-2000', 'level', '0.175 -> 0.163', 'unchanged', 'unchanged', 'survives', 'World tables unchanged under the prespecified clipping classification: clipped mass <= 0.013% of flow in every year (world_clipping.csv).', 'world_clipping.csv'),
  ('EXP-004', 'Primary test: AMI level -> next-year growth is null (beta, wild p)', 'regression', '+0.217 (0.642)', '+0.741 (0.317)', '+0.271 (0.552)', 'survives (null)', 'Remains null under the pre-specified wild bootstrap. The within-country permutation p falls to 0.001 on the eligible sample: reported, not a finding (protocol section 7). See deviation 1.', 'exp004_log PRIMARY'),
- ('EXP-004', 'Naive pooled AMI level -> next-year growth (beta, p)', 'regression', '+1.009 (0.043)', '+0.911 (0.031)', '+1.005 (0.045)', 'survives', 'Between-country association; it was never a within-country claim. p as printed by the log (ordinary OLS); the cluster-robust p in the README was 0.055.', 'exp004_log'),
+ ('EXP-004', 'Naive pooled AMI level -> next-year growth (beta, p)', 'regression', '+1.009 (0.043)', '+0.911 (0.031)', '+1.005 (0.045)', 'survives', 'Between-country association; it was never a within-country claim. Log p uses statsmodels clustered covariance with asymptotic normal inference; the CR1 t-reference p in the original README was 0.055. No wild p was reported for this descriptive pooled fit.', 'exp004_log'),
  ('EXP-004', 'Exploratory family: tests with p < 0.05', 'count', '16 of 72', '7 of 72', '16 of 72', 'qualified', 'About 3.6 expected by chance.', 'exploratory_family.csv'),
  ('EXP-004', 'Four exploratory regressions survive BH at q < 0.05 (smallest q)', 'count', '4 (q 0.044)', '0 (q 0.509)', '4 (q 0.045)', 'withdrawn', 'No regression survives multiplicity correction on the eligible sample: the BH survivors depended on country-years with signed tables.', 'exploratory_family.csv'),
- ('EXP-004', 'Discovery H2: change in AMI -> next-year growth (beta, wild p)', 'regression', '+0.445 (0.028)', '+0.192 (0.307)', '+0.437 (0.024)', 'qualified', 'Same sign, not significant, 57% smaller (n 234 -> 173). Composition, not measurement: S reproduces A. EXP-005 verdict unchanged (failed).', 'robustness.csv'),
- ('EXP-004', 'Discovery H1: two-step return -> mean growth over 3 years (beta, wild p)', 'regression', '+0.825 (0.008)', '+0.063 (0.768)', '+0.821 (0.007)', 'qualified', 'Same sign but 92% smaller and far from significant (n 210 -> 155). Composition, not measurement. EXP-005 verdict unchanged (failed).', 'robustness.csv'),
- ('EXP-004', 'PC4 -> mean growth over 3 years (beta, wild p)', 'regression', '-0.995 (0.040)', '-0.156 (0.594)', '-1.001 (0.040)', 'qualified', 'Components are refitted on the eligible sample, as specified.', 'robustness.csv'),
+ ('EXP-004', 'Discovery H2: change in AMI -> next-year growth (beta, wild p)', 'regression', '+0.445 (0.028)', '+0.192 (0.307)', '+0.437 (0.024)', 'qualified', 'Same sign, not significant, 57% smaller (n 234 -> 173). Eligibility through unchanged analysis pipeline attenuates the estimate; the specific zero-clipping sensitivity nearly reproduces A. EXP-005 verdict unchanged (failed).', 'robustness.csv'),
+ ('EXP-004', 'Discovery H1: two-step return -> mean growth over 3 years (beta, wild p)', 'regression', '+0.825 (0.008)', '+0.063 (0.768)', '+0.821 (0.007)', 'qualified', 'Same sign but 92% smaller and far from significant (n 210 -> 155). Eligibility through unchanged analysis pipeline attenuates the estimate; zero-clipping sensitivity nearly reproduces A. EXP-005 verdict unchanged (failed).', 'robustness.csv'),
+ ('EXP-004', 'PC4 -> mean growth over 3 years (beta, wild p)', 'regression', '-0.995 (0.040)', '-0.156 (0.594)', '-1.001 (0.040)', 'qualified', 'Refitted PC4 is not identical across samples. Archived loading-vector cosine with A PC4 is +0.951 (B) and +1.000 (S, rounded); PC4 matches most closely among the first four components, with the same orientation. Still an exploratory non-finding.', 'robustness.csv'),
  ('EXP-004', 'PCA: participation ratio of 14 indices; components for 90%', 'level', '3.28; 4', '3.54; 4', '3.27; 4', 'survives', '', 'exp004_log PCA'),
- ('EXP-004', 'No per-country correlation survives BH', 'count', 'none (q >= 0.32)', 'none (q >= 0.76)', None, 'survives', 'JPN and DNK leave the per-country table.', 'per_country.csv'),
+ ('EXP-004', 'No per-country correlation survives BH', 'count', 'none (q >= 0.32)', 'none (q >= 0.76)', 'none (q >= 0.292)', 'qualified', 'The null conclusion persists, but JPN and DNK leave the per-country multiple-testing family.', 'per_country.csv'),
  ('EXP-006', 'Median R2 over benchmarks', 'level', 0.0524, 0.0513, 0.0524, 'survives', '', 'exp006_log T2'),
  ('EXP-006', 'Median SELF share of R2', 'share', 0.21, 0.19, 0.21, 'survives', '', 'exp006_log T2'),
  ('EXP-006', 'Median RECIP share of R2', 'share', 0.09, 0.09, 0.09, 'survives', '', 'exp006_log T2'),
@@ -53,5 +53,16 @@ C = [
 ]
 out = sys.argv[1]
 D = pd.DataFrame(C, columns=['experiment', 'claim', 'kind', 'A_original', 'B_eligible', 'S_repair', 'classification', 'note', 'source'])
+# The frozen protocol flags disagreement in sign or direction between S and B.
+# This is distinct from the A/S measurement comparison and does not replace B/A classification.
+D['S_B_disagreement'] = 'no'
+for key in ('Four exploratory regressions survive BH',
+            'T3: R2 conditional on an industrial start',
+            'T3: SELF in the joint model'):
+    D.loc[D.claim.str.startswith(key), 'S_B_disagreement'] = 'yes'
+# BH goes from no survivors in B to four in S (direction of claim reverses).
+# For the two regressions, the S/B coefficient signs reverse. Rank scope changes
+# alone do not reverse the direction of the rank claims.
+assert len(D) == 47 and D.claim.is_unique and D.S_repair.notna().all()
 D.to_csv(f'{out}/claims_audit.csv', index=False)
 print(D.classification.value_counts().to_string())
