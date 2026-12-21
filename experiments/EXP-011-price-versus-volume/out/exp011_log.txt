@@ -1,13 +1,18 @@
-X1. Between consecutive benchmark years: share of the variance of total change attributable to prices
-    price_share = var(price) / (var(price) + var(volume)); sign_agree = share of intervals where the volume part has the sign of the total
-        measure  intervals  price_share  corr_price_volume  sign_agree  median_abs_total  median_abs_price
-            AMI        258        0.166              0.035       0.775             0.004             0.002
-             R2        258        0.443             -0.245       0.779             0.001             0.001
-             Td        258        0.328             -0.433       0.744             0.013             0.009
-             Tg        258        0.489             -0.371       0.713             0.018             0.015
-          alpha        258        0.084              0.042       0.849             0.001             0.000
-  foreign_share        258        0.496             -0.623       0.748             0.009             0.007
-irreversibility        258        0.300             -0.430       0.752             0.003             0.002
+X1. Between consecutive benchmark years: variance of the price and volume components of change
+    component_variance_ratio_price = var(price) / (var(price) + var(volume)): a NORMALISED COMPONENT-VARIANCE RATIO.
+    It is not a share of var(total), because var(total) = var(price) + var(volume) + 2 cov(price, volume) and the
+    covariance is not zero. The additive attribution below splits the covariance equally (one convention among several):
+    contrib_price = (var(price) + cov) / var(total), contrib_volume = (var(volume) + cov) / var(total); they sum to one and
+    either can be negative. sign_agree = share of intervals where the volume part has the sign of the total.
+        measure  intervals  component_variance_ratio_price  contrib_price_equal_cov_split  contrib_volume_equal_cov_split  corr_price_volume  sign_agree  median_abs_total  median_abs_price
+            AMI        258                           0.166                          0.174                           0.826              0.035       0.775             0.004             0.002
+             R2        258                           0.443                          0.425                           0.575             -0.245       0.779             0.001             0.001
+             Td        258                           0.328                          0.211                           0.789             -0.433       0.744             0.013             0.009
+             Tg        258                           0.489                          0.482                           0.518             -0.371       0.713             0.018             0.015
+          alpha        258                           0.084                          0.093                           0.907              0.042       0.849             0.001             0.000
+  foreign_share        258                           0.496                          0.489                           0.511             -0.623       0.748             0.009             0.007
+irreversibility        258                           0.300                          0.170                           0.830             -0.430       0.752             0.003             0.002
+    max |var(total) - var(price) - var(volume) - 2 cov| = 2.17e-19
 
 X2. Canada between benchmark years
                     price                                                                volume                                                              
