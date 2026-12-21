@@ -3,11 +3,14 @@ T1. Verification on all 900 tables
   RECIP <= RECIP(symmetric part) in every table: True
 
 T2. Components across 283 benchmark tables (shares of R2 in brackets)
+  R2 here is UNCONDITIONAL: P(X0 = X2 = i for some industry i) under the stationary start, which may begin at the boundary;
+  the conditional return given an industrial start is R2 / pi(V) (column R2_cond_start).
   R2     10/50/90%: 0.0457 0.0524 0.0620
   SELF   10/50/90%: 0.0058 0.0111 0.0225   median share 0.21
   RECIP  10/50/90%: 0.0035 0.0049 0.0074   median share 0.09
   BOUND  10/50/90%: 0.0268 0.0342 0.0434   median share 0.69
   Spearman with R2: SELF 0.54, RECIP 0.35, BOUND 0.34, RECIP_excess 0.14, R2_internal 0.36, R2_substochastic 0.56, R2_cond_stay 0.40, self_supply_share 0.28, manuf_share 0.05, output_hhi 0.25, aug_I 0.23, GO_over_boundary 0.47
+  signed tables (a negative cell; not probability laws) among benchmarks: 70. Medians over the 213 valid tables: R2 0.0513, SELF share 0.19, RECIP share 0.09, BOUND share 0.72; R2 / pi(V) median 0.0827
   Spearman(BOUND, manufacturing share) = -0.63;  Spearman(SELF, self-supply share) = 0.58
   reciprocity against strength-preserving null: median observed 0.0049, null 0.0040, excess > 0 in 95% of tables
 
@@ -44,7 +47,12 @@ T4. Aggregation (median over benchmark tables)
 12  0.0691  0.0140  0.0069  0.0466
 6   0.1433  0.0264  0.0114  0.1021
 3   0.2366  0.0471  0.0123  0.1800
-  tables where aggregating to 3 sectors LOWERS R2: 0%;  raises: 100%
+  NOTE: the columns above are returns of the newly FITTED COARSE QUOTIENT chain (aggregate the table, refit the walk).
+  tables where the 3-sector quotient return is below the fine R2: 0%;  above: 100%
+  Return to the same coarse block in the ORIGINAL walk (always >= fine R2; equals the quotient return under lumpability):
+    12 blocks: median 0.0700 (quotient 0.0691); quotient minus block return: median -0.0009, range -0.0049 to +0.0002; block >= fine in 100%
+     6 blocks: median 0.1450 (quotient 0.1433); quotient minus block return: median -0.0019, range -0.0075 to +0.0003; block >= fine in 100%
+     3 blocks: median 0.2391 (quotient 0.2366); quotient minus block return: median -0.0021, range -0.0105 to +0.0019; block >= fine in 100%
   Spearman across tables, R2 at 23 vs 3 sectors: 0.67;  RECIP 23 vs 12: 0.88
 
 T5. k-step internal returns: all walks, internal-only walks, simple cycles (median over benchmark tables)
