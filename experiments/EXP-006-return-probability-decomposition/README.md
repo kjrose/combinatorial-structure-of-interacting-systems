@@ -2,13 +2,15 @@
 
 **Status: complete.** The decomposition is exact and verified on every table. The growth results in this folder come from the discovery data and are exploratory. The replication on WIOD 2016 (EXP-005) did not reproduce any of them, and for simple 3-cycles it gave the opposite sign.
 
+**Later data-validity audit ([EXP-017](../EXP-017-data-validity-audit/README.md)).** 222 of 900 augmented national tables are signed (70 of 283 benchmarks), so their historical computations lack a probability interpretation. On 213 eligible benchmark tables the median boundary share is 72% (69% originally; qualified, with the descriptive claim strengthened). The conditional-industrial return association changes from +0.556 to −0.020 and the joint SELF association from +1.410 to −0.280; both are withdrawn, including the controlled SELF result. Simple-cycle coefficients survive the eligibility check only, not the independent replication. The decomposition and inequalities refer to their valid mathematical domains; signed-table calculations below are historical A outputs. See EXP-017 for the S/B disagreement flags and pending raw-data recheck.
+
 ## Question
 
 EXP-003 and EXP-004 used the two-step return probability R2 of the balanced, boundary-augmented domestic table, and R2 appeared to predict growth. This experiment asks what R2 actually measures. Which kinds of flow make up the returns, how much of R2 is reciprocity between industries, and how much is the economy's boundary (final demand and value added)?
 
 ## Setting and definitions
 
-Take a balanced augmented table F, as in EXP-003's `augmented()`. Industries are 1..n, and the boundary B is node n+1, with F[i,B] = x_i − Σ_j Z^d_ij and F[B,j] = x_j − Σ_i Z^d_ij. Let P = F / ΣF, π = P1 (row sums), and Q = diag(π)⁻¹P. Because the table is balanced (row sums equal column sums), π is stationary for Q.
+Take a nonnegative balanced augmented table F with positive total and positive row sums, as in EXP-003's `augmented()` on eligible observations. Industries are 1..n, and the boundary B is node n+1, with F[i,B] = x_i − Σ_j Z^d_ij and F[B,j] = x_j − Σ_i Z^d_ij. Let P = F / ΣF, π = P1 (row sums), and Q = diag(π)⁻¹P. Because the table is balanced (row sums equal column sums), π is stationary for Q.
 
 **R2 = Σ_{i≤n} π_i (Q²)_ii** is an **unconditional** probability: under the stationary start π (which can be the boundary), it is the probability that the walk is at some industry at time 0 and at the same industry at time 2. The walk may pass through the boundary at time 1. The return probability *conditional* on an industrial start is R2 / π(V), where π(V) = Σ_{i≤n} π_i; it is reported as `R2_cond_start` (median 0.083, against 0.052 for R2). All comparisons across resolutions below use the unconditional R2 with internal endpoints and the boundary kept as its own node.
 
