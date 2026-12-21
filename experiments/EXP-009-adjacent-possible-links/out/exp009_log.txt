@@ -1,0 +1,22 @@
+theta = 0.001: 2,347,118 candidate cross-border pairs, 14,902 new links over 5-year steps
+              Coef.  Std.Err.   P>|z|
+log_n2       0.7939    0.0183  0.0000
+log_out     -0.1027    0.0167  0.0000
+log_in      -0.3378    0.0307  0.0000
+loga         1.0001    0.0100  0.0000
+recip        0.0634    0.0356  0.0753
+same_sector  1.5013    0.0265  0.0000
+theta = 0.0001: 2,109,901 candidate cross-border pairs, 63,999 new links over 5-year steps
+              Coef.  Std.Err.  P>|z|
+log_n2       1.1855    0.0119    0.0
+log_out     -0.3717    0.0114    0.0
+log_in      -0.7160    0.0162    0.0
+loga         0.4351    0.0036    0.0
+recip        0.1171    0.0117    0.0
+same_sector  1.5837    0.0170    0.0
+
+Summary
+ theta  candidate_pairs  new_links  rate_no_paths  rate_with_paths  odds_ratio_log_n2  ci_low  ci_high  oos_auc_base  oos_auc_with_paths  oos_loglik_base  oos_loglik_with_paths
+0.0010          2347118      14902         0.0008           0.0189             2.2120  2.1340   2.2929        0.9422              0.9421          -0.0329                -0.0322
+0.0001          2109901      63999         0.0018           0.0385             3.2723  3.1969   3.3496        0.8689              0.8732          -0.1420                -0.1376
+Note: pairs are not independent (shared exporters and importers); standard errors are optimistic. The out-of-sample AUC and log-likelihood are the more reliable comparison.
