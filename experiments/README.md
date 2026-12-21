@@ -8,6 +8,7 @@ Keep executable counterexamples beside their research notes. Cross-cutting simul
 - [EXP-001: Domestic and total production depth in the Long-run WIOD national tables](EXP-001-lrwiod-national-depth/README.md) — Python 3 with numpy, pandas and matplotlib; needs `lr_wiod_niot_final.csv` from doi:10.34894/A7AXDN. Supports R-004, NR-002, NR-003 and NR-004.
 - [EXP-002: Global production depth and where Canada's stages are located](EXP-002-lrwiod-global-depth/README.md) — Python 3 with numpy, pandas, pyarrow, matplotlib and python-calamine; needs the two LR-WIOD world-table workbooks from doi:10.34894/A7AXDN and EXP-001's output. Supports R-004.
 - [EXP-003: The NR-001 and NR-002 measures on real input-output tables](EXP-003-information-indices-real-tables/README.md) — Python 3 with numpy, pandas and matplotlib; needs EXP-001's data and output and EXP-002's converted world table. Supports NR-001 and NR-002.
+- [EXP-004: Does AMI predict next-year growth? Plus a PCA of the structural indices](EXP-004-ami-and-growth/README.md) — Python 3 with numpy, pandas, matplotlib, scipy and statsmodels; needs EXP-001, EXP-002's converted world tables and EXP-003. Supports NR-001, NR-002 and R-004.
 
 From the repository root:
 
