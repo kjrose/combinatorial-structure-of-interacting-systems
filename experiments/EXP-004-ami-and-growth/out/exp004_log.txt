@@ -1,0 +1,62 @@
+PCA of 14 structural indices across benchmark country-years (n = 283)
+  variance shares: 0.479 0.197 0.177 0.057 0.036 0.021 0.016 0.010
+  components needed for 90% of variance: 4;  participation ratio 3.28
+  loadings (correlations with components):
+                         PC1   PC2   PC3   PC4
+AMI (augmented)        -0.73 -0.46  0.47  0.11
+AMI (internal)         -0.57 -0.40  0.60  0.02
+relative ascendency    -0.46 -0.64  0.57  0.04
+margin entropy S       -0.93  0.22 -0.04  0.25
+joint entropy H        -0.83  0.41 -0.20  0.25
+mean depth (GO/VA)     -0.62  0.69  0.25 -0.21
+depth spread           -0.54  0.05  0.64 -0.17
+domestic depth spread  -0.82 -0.44 -0.12  0.09
+domestic stage share   -0.47 -0.51 -0.68  0.20
+spectral radius        -0.89  0.08 -0.37 -0.09
+trophic incoherence    -0.66  0.64  0.20 -0.27
+two-step return        -0.31 -0.51 -0.44 -0.63
+second eigenvalue       0.82 -0.33  0.28 -0.12
+largest-supplier share -0.72 -0.20 -0.36 -0.20
+  within-country PCA variance shares: 0.509 0.253 0.075 0.059 0.043 0.032
+
+Sample: 258 benchmark country-years, 24 countries, years 1965-1999
+
+PRIMARY: next-year real growth (pp) on standardised AMI, country and year fixed effects
+  beta = +0.217 pp per s.d. of AMI;  cluster s.e. 0.487;  95% CI [-0.74, +1.17];  wild cluster bootstrap p = 0.642;  within-country permutation p = 0.363
+
+EXPLORATORY: 72 regressions (12 predictors x 2 horizons x 3 fixed-effect choices); cluster-robust p, BH q
+outcome     predictor fixed_effects   n  beta_pp_per_sd  cluster_se      t  p_cluster  q_BH
+g_next3     return_k2       country 210           1.040       0.272  3.818      0.001 0.044
+g_next3     return_k2        twoway 210           0.825       0.239  3.454      0.002 0.044
+ g_next dAMI_per_year        twoway 234           0.445       0.130  3.414      0.002 0.044
+g_next3           PC4        twoway 210          -0.995       0.293 -3.399      0.002 0.044
+ g_next     return_k2       country 258           0.768       0.254  3.023      0.006 0.087
+g_next3           PC4       country 210          -0.799       0.284 -2.813      0.010 0.118
+g_next3    GO_over_VA          none 210           1.409       0.529  2.664      0.014 0.132
+ g_next dAMI_per_year       country 234           0.495       0.190  2.607      0.016 0.132
+g_next3           PC1          none 210          -1.487       0.575 -2.586      0.017 0.132
+ g_next    GO_over_VA          none 258           1.266       0.513  2.467      0.022 0.155
+ g_next     aug_alpha          none 258           0.733       0.318  2.308      0.030 0.188
+g_next3     aug_alpha          none 210           0.696       0.304  2.293      0.031 0.188
+  smallest q = 0.044;  tests with p < 0.05: 16 of 72 (about 3.6 expected by chance)
+
+ROBUSTNESS of the hits that survive BH at q < 0.05
+  dAMI, consecutive-year benchmarks only (n = 195, 24 countries): beta +0.464, t +2.40
+    predictor outcome   n   beta  wild_p  perm_p  beta_with_g_t  p_with_g_t  loo_min  loo_max  beta_1965_82  beta_1983_99
+dAMI_per_year  g_next 234  0.445   0.028   0.026          0.454       0.000    0.240    0.508        -0.404         0.559
+    return_k2 g_next3 210  0.825   0.008   0.004          0.821       0.000    0.711    1.012         1.139         0.768
+          PC4 g_next3 210 -0.995   0.040   0.000         -0.992       0.001   -1.336   -0.861        -0.943        -1.077
+
+Naive pooled AMI level (no fixed effects): beta = +1.009, p = 0.043
+  shared trends: growth +0.16 pp per decade, AMI -0.0257 per decade
+
+PER COUNTRY (>= 10 benchmark years): Spearman of AMI_t with g_(t+1), and of year-to-year changes
+country  n  rho_level  p_level  n_annual_diffs  rho_diff  p_diff  q_level  q_diff
+    AUT 12      0.441    0.152              11     0.364   0.272    0.395   0.504
+    CAN 10     -0.564    0.090               4       NaN     NaN    0.319     NaN
+    CHN 19      0.274    0.257              18     0.410   0.091    0.504   0.319
+    DNK 10     -0.176    0.627               4       NaN     NaN    0.741     NaN
+    FRA 10      0.224    0.533               4       NaN     NaN    0.693     NaN
+    JPN 28      0.395    0.038              26    -0.331   0.098    0.319   0.319
+    NLD 31      0.008    0.964              30    -0.164   0.387    0.964   0.558
+    USA 35     -0.045    0.799              34    -0.155   0.381    0.866   0.558
