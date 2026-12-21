@@ -10,7 +10,7 @@ EXP-003 and EXP-004 used the two-step return probability R2 of the balanced, bou
 
 Take a balanced augmented table F, as in EXP-003's `augmented()`. Industries are 1..n, and the boundary B is node n+1, with F[i,B] = x_i − Σ_j Z^d_ij and F[B,j] = x_j − Σ_i Z^d_ij. Let P = F / ΣF, π = P1 (row sums), and Q = diag(π)⁻¹P. Because the table is balanced (row sums equal column sums), π is stationary for Q.
 
-**R2 = Σ_{i≤n} π_i (Q²)_ii** is the probability that a walk started from the flow distribution at an industry is back at that industry two steps later.
+**R2 = Σ_{i≤n} π_i (Q²)_ii** is an **unconditional** probability: under the stationary start π (which can be the boundary), it is the probability that the walk is at some industry at time 0 and at the same industry at time 2. The walk may pass through the boundary at time 1. The return probability *conditional* on an industrial start is R2 / π(V), where π(V) = Σ_{i≤n} π_i; it is reported as `R2_cond_start` (median 0.083, against 0.052 for R2). All comparisons across resolutions below use the unconditional R2 with internal endpoints and the boundary kept as its own node.
 
 ## Mathematics
 
@@ -32,16 +32,30 @@ Largest error over 900 tables: 5.6e-17.
 
 RECIP = Σ_{i<j} (S_ij² − D_ij²)(1/π_i + 1/π_j).
 
-So, for fixed π, RECIP is at most what the symmetric part alone would give, with equality exactly when the internal flows are symmetric. Net (one-way) flow always lowers reciprocal return. This holds in every table (largest error 6.9e-18).
+So, for fixed π, RECIP is at most what the symmetric part alone would give, with equality exactly when the internal flows are symmetric. For fixed weights and fixed symmetric part, net (one-way) flow lowers reciprocal return. The comparison is algebraic: a table with internal block S alone need not satisfy the original table's balance constraints without adjustment, so the bound is not a statement about a feasible alternative economy. The identity holds in every table (largest error 6.9e-18).
 
 **4. The NR-001 construction, made exact.** NR-001's pairs and ring tables, mixed with uniform noise as M = qU + (1−q)J, have identical AMI, identical margins and identical self-supply. Their reciprocal returns differ by exactly q². This is checked for n = 4, 6, 12 and q = 0.2, 0.5, 0.9. AMI cannot distinguish them, but RECIP can.
 
-**5. Aggregation goes both ways.** Merging industries changes R2. Return probability is not a monotone function of resolution in either direction:
+**5. Aggregation: two different "coarse returns".** *(Revised after the review in PR #5; see CN-004 in PR #3.)* Coarsening a partition of the labels can mean two different things, and they must not be confused:
 
-- A directed 4-cycle with no returns (SELF + RECIP = 0) gets SELF + RECIP = 0.083 when merged into two blocks.
-- A random search found a merge that **lowers** R2, from 0.1783 to 0.1466 (`out/aggregation_lowers_R2_counterexample.csv`, found within 229 trials, seed 20261221).
+- **Return to the same block in the original walk**, Σ_A Σ_{i,k∈A} π_i (Q²)_{ik}. This event contains the exact-label return, so it is **never smaller** than the fine R2, for any partition. Checked on 2,000 random tables and partitions (`math_checks.py`) and on every real table (`R2_block_original_k`).
+- **Return of the newly fitted coarse quotient chain**: aggregate the flow table, refit the walk, compute its R2. This is what the first version of this experiment computed (columns `R2_12`, `R2_6`, `R2_3`). The quotient's two-step law is not the original walk's block-to-block law unless the partition is lumpable. So the quotient return can be smaller than the fine return. The random search found such a merge, 0.1783 → 0.1466 (`out/aggregation_lowers_R2_counterexample.csv`, 229 trials, seed 20261221). For the same merge, the block return in the original walk is 0.1972.
+- **Lumpable partitions.** When every state of a block has the same transition mass into each block (strong lumpability), the two coincide. This is checked on 200 random lumpable chains.
 
-In the 283 real benchmark tables, aggregating to 3 sectors raised R2 every time (median 0.052 → 0.237). That is an empirical regularity of these tables, not a theorem.
+So the earlier statement "aggregation can raise or lower R2" is true only of the fitted quotient. The original walk's coarse-block return is monotone non-decreasing under coarsening.
+
+The directed 4-cycle example stands for the quotient: the fine walk has no interindustry or self returns (SELF + RECIP = 0), while the two-block quotient has SELF + RECIP = 0.083.
+
+**In the real tables** (T4, medians over 283 benchmarks), the two notions differ little but systematically:
+
+| Blocks | Fitted quotient R2 | Original-walk block return |
+|---|---|---|
+| 23 (fine) | 0.0524 | 0.0524 |
+| 12 | 0.0691 | 0.0700 |
+| 6 | 0.1433 | 0.1450 |
+| 3 | 0.2366 | 0.2391 |
+
+The quotient is usually slightly below the block return: the median difference is −0.002 at 3 blocks, with a range of −0.011 to +0.002. The non-lumpability distortion is therefore small in these tables, but its sign is not fixed.
 
 **6. Spectral form.** tr(Qᵏ) = Σ λᵏ holds for any chain. A π-weighted return Σ π_i (Qᵏ)_ii has a clean spectral form when Q is reversible (πQ = (πQ)ᵀ, detailed balance). Input-output walks are not reversible: EXP-007 measures how far from reversible they are, and RECIP above depends on that through D. This experiment derives no eigenvalue formula for R2 and makes no claim about one.
 
@@ -59,6 +73,7 @@ In the 283 real benchmark tables, aggregating to 3 sectors raised R2 every time 
 | BOUND | 0.0268 | 0.0342 | 0.0434 | **69%** |
 
 - **Most of R2 is boundary-mediated.** That part is a margin statistic, and it falls as the manufacturing share rises (Spearman −0.63).
+- **Signed tables.** 70 of the 283 benchmark tables have a negative cell (see EXP-008), so they are not probability laws, and their walk "probabilities" are formal. Over the 213 valid tables the medians barely move: R2 0.0513, with shares SELF 19%, RECIP 9% and BOUND 72%. The identities in this experiment are algebraic and hold for signed tables too. The growth regressions (T3) include the signed tables, as EXP-004 did; they were not re-estimated, because they are exploratory and did not replicate.
 - **Reciprocity is small but above chance.** Compared with a strength-preserving maximum-entropy null (fitted by IPF; same off-diagonal row and column sums, diagonal and boundary kept), observed RECIP exceeds the null in 95% of tables: median 0.0049 against 0.0040.
 
 **Closed walks and cycles (T5, medians).**
@@ -77,7 +92,7 @@ In the 283 real benchmark tables, aggregating to 3 sectors raised R2 every time 
 | RECIP | +0.48 | 0.21 | −0.24 (0.41) |
 | BOUND | −0.17 | 0.67 | −0.22 (0.90) |
 | RECIP excess over null | +0.00 | 0.998 | – |
-| R2 conditioned on starting inside | +0.56 | 0.007 | +0.51 (0.66) |
+| R2 / π(V) (conditional on an industrial start) | +0.56 | 0.007 | +0.51 (0.66) |
 | R3 | +0.99 | 0.016 | +1.44 (0.002) |
 | Simple 3-cycles | +2.09 | 0.015 | +2.91 (<0.001) |
 | Simple 4-cycles | +1.58 | 0.025 | +2.55 (<0.001) |
@@ -152,7 +167,7 @@ The rerun reproduced all CSVs to within 1e-9.
 ## Files
 
 - `exp006.py`: `components`, `ipf_null_recip`, `closed_walks` (R1–R4, internal walks, simple 2-, 3- and 4-cycles), `aggregate_F`; sections T1–T6
-- `math_checks.py`: identities 2 and 4, plus both aggregation counterexamples
+- `math_checks.py`: identities 2 and 4; both aggregation counterexamples; block return ≥ fine return; quotient = block return under lumpability
 - `test_exp006.py`:
   - checks the split, the S/D identity and its bound, and the symmetric equality case
   - checks the BOUND margin formula and the k = 2 consistency (R2 = closed-walk R2, C2 = RECIP)
@@ -165,5 +180,5 @@ The rerun reproduced all CSVs to within 1e-9.
 ## Open questions
 
 - How do FCI (Finn) and the comprehensive cycling index compare with R2, RECIP and C3 on the same tables? Do the growth associations look any different with a standard measure?
-- Is there a bound on how much aggregation can change R2, in terms of the within-block flows?
+- Is there a bound on the gap between the fitted-quotient return and the original-walk block return, in terms of a measure of non-lumpability (for example, the spread of block-transition masses within each block)? This is CN-004's question, and T4 gives an empirical scale for it.
 - Is BOUND useful as a descriptor of how specialised industries are between primary-input users and final-demand suppliers? Or does it duplicate the value-added and final-demand shares outright?

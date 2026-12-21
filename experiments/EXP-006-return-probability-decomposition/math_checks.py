@@ -1,7 +1,7 @@
 """EXP-006 mathematical checks: exact identities, the NR-001-based reciprocity construction, and aggregation counterexamples.
 python3 math_checks.py   (no data needed)"""
 import numpy as np
-from exp006 import components
+from exp006 import components, block_return, aggregate_F
 rng = np.random.default_rng(20261221); ok = True
 
 def balanced(n, density=0.7):
@@ -47,8 +47,36 @@ for _ in range(200000):
     if r_c < r_f - 1e-12: found = (F, a, b, r_f, r_c); break
 if found:
     F, a, b, r_f, r_c = found
-    print(f'Aggregation CAN lower R2: found after {trials} trials (merge {a},{b}): fine {r_f:.4f} -> coarse {r_c:.4f}')
+    gm = [i if i < b else i - 1 for i in range(n)]; gm[b] = gm[a] if a < b else a
+    gm = list(np.unique(gm, return_inverse=True)[1]); r_b = block_return(F, gm)
+    print(f'Aggregation CAN lower the FITTED-QUOTIENT return: found after {trials} trials (merge {a},{b}): fine {r_f:.4f} -> quotient {r_c:.4f}; '
+          f'return to the same block in the original walk {r_b:.4f} (>= fine, as it must be)')
+    assert np.isclose(components(aggregate_F(F, gm))['R2'], r_c) and r_b >= r_f - 1e-15
     np.savetxt('out/aggregation_lowers_R2_counterexample.csv', F, delimiter=',', fmt='%.6f')
 else:
     print(f'No case of a two-industry merge lowering R2 in {trials} random balanced tables (conjecture, not proof)')
+# 5. Block return in the original walk is >= the fine return for every partition; the quotient return is not
+bad = 0; lower = 0
+for _ in range(2000):
+    n = int(rng.integers(3, 8)); F = balanced(n, density=rng.uniform(0.3, 1)); gm = list(np.unique(rng.integers(0, max(2, n - 1), n), return_inverse=True)[1])
+    rb, rf, rq = block_return(F, gm), components(F)['R2'], components(aggregate_F(F, gm))['R2']
+    bad += rb < rf - 1e-14; lower += rq < rf - 1e-14
+ok &= bad == 0
+print(f'block return >= fine R2 in all 2000 random partitions: {bad == 0}; fitted quotient below fine R2 in {lower} of 2000')
+
+# 6. Lumpable partition: quotient return equals the original-walk block return
+def lumpable_example(n_blocks=3, size=2):
+    # build a balanced flow table whose walk is strongly lumpable for the blocks (every row of a block has the same block sums)
+    k = n_blocks; n = k * size; Qb = rng.random((k + 1, k + 1)); Qb /= Qb.sum(1, keepdims=True)
+    gm = np.repeat(np.arange(k), size); g_all = np.append(gm, k); Q = np.zeros((n + 1, n + 1))
+    for i in range(n + 1):
+        for B in range(k + 1):
+            idx = np.where(g_all == B)[0]; w = rng.random(len(idx)); Q[i, idx] = Qb[g_all[i], B] * w / w.sum()
+    evals, evecs = np.linalg.eig(Q.T); pi = np.real(evecs[:, np.argmin(abs(evals - 1))]); pi /= pi.sum()
+    return pi[:, None] * Q, list(gm)
+eq = True
+for _ in range(200):
+    F, gm = lumpable_example(); eq &= np.isclose(components(aggregate_F(F, gm))['R2'], block_return(F, gm))
+ok &= eq
+print('lumpable partitions (200 random): fitted-quotient return = original-walk block return:', eq)
 assert ok

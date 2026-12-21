@@ -92,8 +92,19 @@ def closed_walks(F, kmax=4):
 
 
 def aggregate_F(F, gm):
+    """Flow table of the coarse labels. Its walk is the FITTED QUOTIENT chain (stationary-weighted average of rows)."""
     n = len(F) - 1; k = max(gm) + 1; S = np.zeros((k + 1, n + 1)); S[gm, range(n)] = 1; S[k, n] = 1
     return S @ F @ S.T
+
+
+def block_return(F, gm):
+    """Two-step return to the SAME COARSE BLOCK in the ORIGINAL fine walk, internal endpoints only, unconditional under the
+    stationary start: sum over blocks A of sum_{i,k in A} pi_i (Q^2)_{ik}. It contains the exact-label return, so it is
+    >= R2 for every partition. It equals the quotient's R2 when the partition is (strongly) lumpable for Q, not in general
+    (CN-004)."""
+    P, pi, Q = walk(F); n = len(F) - 1; Q2 = Q @ Q; g = np.asarray(gm)
+    same = (g[:, None] == g[None, :])
+    return float((pi[:n][:, None] * Q2[:n, :n] * same).sum())
 
 
 if __name__ == '__main__':
@@ -105,7 +116,7 @@ if __name__ == '__main__':
     rows = []
     for c, y, t in tables(d):
         F, Ad, x = augmented(t)
-        row = dict(country=c, year=y, **components(F))
+        row = dict(country=c, year=y, signed_table=bool((F < 0).any()), **components(F))
         row['RECIP_null'] = ipf_null_recip(F); row['RECIP_excess'] = row['RECIP'] - row['RECIP_null']
         row.update(closed_walks(F))
         row['self_supply_share'] = float(np.trace(F[:-1, :-1]) / F[:-1, :-1].sum())
@@ -115,6 +126,7 @@ if __name__ == '__main__':
             if len(x) != 23: continue
             ca = components(aggregate_F(F, gm))
             for key in ('R2', 'SELF', 'RECIP', 'BOUND'): row[f'{key}_{k}'] = ca[key]
+            row[f'R2_block_original_{k}'] = block_return(F, gm)
         rows.append(row)
     R = pd.DataFrame(rows).merge(H[['country', 'year', 'benchmark', 'return_k2', 'aug_I', 'GO_over_boundary']], on=['country', 'year'])
     R.to_csv(f'{out}/components_all_tables.csv', index=False)
@@ -131,6 +143,8 @@ if __name__ == '__main__':
 
     # ---------- T2: distributions and shares ----------
     say('\nT2. Components across 283 benchmark tables (shares of R2 in brackets)')
+    say('  R2 here is UNCONDITIONAL: P(X0 = X2 = i for some industry i) under the stationary start, which may begin at the boundary;')
+    say('  the conditional return given an industrial start is R2 / pi(V) (column R2_cond_start).')
     for k in ['R2', 'SELF', 'RECIP', 'BOUND']:
         q = B[k].quantile([.1, .5, .9]).to_numpy()
         say(f'  {k:6s} 10/50/90%: {q[0]:.4f} {q[1]:.4f} {q[2]:.4f}' + ('' if k == 'R2' else f'   median share {np.median(B[k]/B.R2):.2f}'))
@@ -139,6 +153,10 @@ if __name__ == '__main__':
             'manuf_share', 'output_hhi', 'aug_I', 'GO_over_boundary']
     CR = B[cols].rank().corr(); CR.to_csv(f'{out}/T2_spearman.csv')
     say('  Spearman with R2: ' + ', '.join(f'{k} {CR.loc["R2", k]:.2f}' for k in cols[1:]))
+    Bv = B[~B.signed_table]
+    say(f'  signed tables (a negative cell; not probability laws) among benchmarks: {int(B.signed_table.sum())}. Medians over the '
+        f'{len(Bv)} valid tables: R2 {Bv.R2.median():.4f}, SELF share {np.median(Bv.SELF/Bv.R2):.2f}, RECIP share {np.median(Bv.RECIP/Bv.R2):.2f}, '
+        f'BOUND share {np.median(Bv.BOUND/Bv.R2):.2f}; R2 / pi(V) median {B.R2_cond_start.median():.4f}')
     say(f'  Spearman(BOUND, manufacturing share) = {CR.loc["BOUND", "manuf_share"]:.2f};  Spearman(SELF, self-supply share) = {CR.loc["SELF", "self_supply_share"]:.2f}')
     say(f'  reciprocity against strength-preserving null: median observed {B.RECIP.median():.4f}, null {B.RECIP_null.median():.4f}, '
         f'excess > 0 in {(B.RECIP_excess > 0).mean():.0%} of tables')
@@ -179,7 +197,16 @@ if __name__ == '__main__':
     ag = pd.DataFrame({k: [B[f'{c}_{k}'].median() if k != 23 else B[c].median() for c in ['R2', 'SELF', 'RECIP', 'BOUND']]
                        for k in [23, 12, 6, 3]}, index=['R2', 'SELF', 'RECIP', 'BOUND']).T
     say(ag.round(4).to_string()); ag.to_csv(f'{out}/T4_aggregation.csv')
-    say(f'  tables where aggregating to 3 sectors LOWERS R2: {(B.R2_3 < B.R2).mean():.0%};  raises: {(B.R2_3 > B.R2).mean():.0%}')
+    say('  NOTE: the columns above are returns of the newly FITTED COARSE QUOTIENT chain (aggregate the table, refit the walk).')
+    say(f'  tables where the 3-sector quotient return is below the fine R2: {(B.R2_3 < B.R2).mean():.0%};  above: {(B.R2_3 > B.R2).mean():.0%}')
+    say('  Return to the same coarse block in the ORIGINAL walk (always >= fine R2; equals the quotient return under lumpability):')
+    for k in (12, 6, 3):
+        say(f'    {k:>2} blocks: median {B[f"R2_block_original_{k}"].median():.4f} (quotient {B[f"R2_{k}"].median():.4f}); '
+            f'quotient minus block return: median {(B[f"R2_{k}"] - B[f"R2_block_original_{k}"]).median():+.4f}, '
+            f'range {(B[f"R2_{k}"] - B[f"R2_block_original_{k}"]).min():+.4f} to {(B[f"R2_{k}"] - B[f"R2_block_original_{k}"]).max():+.4f}; '
+            f'block >= fine in {(B[f"R2_block_original_{k}"] >= B.R2 - 1e-15).mean():.0%}')
+    ag['R2_block_original'] = [B.R2.median()] + [B[f'R2_block_original_{k}'].median() for k in (12, 6, 3)]
+    ag.to_csv(f'{out}/T4_aggregation.csv')
     say(f'  Spearman across tables, R2 at 23 vs 3 sectors: {sp(B.R2, B.R2_3):.2f};  RECIP 23 vs 12: {sp(B.RECIP, B.RECIP_12):.2f}')
 
     # ---------- T5: longer returns ----------

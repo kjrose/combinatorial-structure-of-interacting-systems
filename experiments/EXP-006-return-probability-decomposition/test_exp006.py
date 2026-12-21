@@ -1,7 +1,7 @@
 """Numerical verification for EXP-006.  python3 test_exp006.py"""
 import os, sys, numpy as np, pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-from exp006 import components, closed_walks, aggregate_F, ipf_null_recip
+from exp006 import components, closed_walks, aggregate_F, ipf_null_recip, block_return
 rng = np.random.default_rng(20261221); OUT = os.path.join(HERE, 'out')
 
 def balanced(n, density=0.7):
@@ -50,10 +50,21 @@ def test_ipf_null_preserves_margins():
 def test_aggregation_preserves_total_and_balance():
     F = balanced(8); G = aggregate_F(F, [0, 0, 1, 1, 2, 2, 3, 3]); assert np.isclose(G.sum(), F.sum()) and np.allclose(G.sum(0), G.sum(1))
 
+def test_block_return_contains_exact_return_and_matches_identity_partition():
+    for _ in range(200):
+        n = int(rng.integers(3, 8)); F = balanced(n); gm = list(np.unique(rng.integers(0, 3, n), return_inverse=True)[1])
+        assert block_return(F, gm) >= components(F)['R2'] - 1e-15
+    F = balanced(5); assert np.isclose(block_return(F, list(range(5))), components(F)['R2'])
+
+def test_conditional_return_divides_by_internal_mass():
+    F = balanced(6); c = components(F); assert np.isclose(c['R2_cond_start'], c['R2'] / c['pi_V']) and c['pi_V'] < 1
+
 def test_outputs_consistent():
     if not os.path.exists(f'{OUT}/components_all_tables.csv'): return
     C = pd.read_csv(f'{OUT}/components_all_tables.csv')
     assert np.allclose(C.R2, C.SELF + C.RECIP + C.BOUND, atol=1e-12) and (C.RECIP <= C.recip_if_symmetric + 1e-15).all()
+    for k in (12, 6, 3):
+        v = C[f'R2_block_original_{k}'].notna(); assert (C.loc[v, f'R2_block_original_{k}'] >= C.loc[v, 'R2'] - 1e-12).all()
 
 if __name__ == '__main__':
     for k, f in list(globals().items()):
