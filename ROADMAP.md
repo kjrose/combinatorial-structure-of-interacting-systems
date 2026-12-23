@@ -4,6 +4,16 @@ Working research plan · 19 December 2026
 
 This is a living agenda, not a list of established or claimed new results. The programme grew out of attempts to understand organisation and change in economies and ecological systems through flow networks and information theory, including possible thermodynamic and financial interpretations. The challenge is to retain the original intuition while distinguishing mathematical identities, model-dependent interpretations, limitations of observations, and genuinely new structural or dynamical questions.
 
+### Immediate test across the programme · 23 December 2026
+
+**[P] Proposed experiment.** Which observation settles a specified decision at the least cost? Begin with one output target and one supplier to protect. State the observed prices and capacities, allowed technologies, joint failure law, protection mechanism, horizon, utility, test menu and cost. Compare the minimum cost of certifying an action, bounding a property to tolerance and learning the full viability predicate. Follow the [worked example and executable checks](references/supplier-decision.md) and the [2024–26 prior-art review](references/2024-2026-prior-art.md). The [December audit](references/2026-12-literature-integration.md) covers the flow and measurement identities.
+
+**[D] Decision rule.** Use one compatible system for both sides of each payoff comparison. Either exhibit a common optimal action across the fibre or give a family with no common optimum. Two witnesses suffice for some failures. Ties can require more. If no available test separates a conflict, name the missing observation. Distinguish exact decisions, minimax regret and probabilistic prediction.
+
+**[V] First finite check.** At target 1 in the three-supplier example, worst-case exact decision cost is four tests under independent outages and two under the stated correlated law. Complete predicate recovery costs six. With the dependence law unknown, even a known predicate can leave the decision unresolved. These counts use equal test costs and deterministic actions.
+
+**[P] Next comparison.** Repeat with four suppliers, then vary the target and the cost of observing joint outages. Record the observation, feasible systems, sharp widths, common action or conflicting worlds, regret, query cost and solver time. Keep cases with no advantage. Apply the same reporting standard to network reconstruction, deletion experiments, investment dynamics and hidden dissipation only after defining their respective actions and responses. Keep earlier failed tests visible. No new series number or priority claim follows.
+
 ## 1. Observability and negative results
 
 The first four working notes establish a progression from a particular statistic to broader questions about what observations can identify, culminating in feasible production alternatives. See the [four-note synthesis](negative-results/NR-001-004-review.md) and the [foundational identifiability note FND-001](foundations/FND-001-identifiability/README.md).
