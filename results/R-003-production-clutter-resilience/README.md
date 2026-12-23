@@ -256,6 +256,14 @@ These questions are research directions arising from the model, not claims that 
 
 **Research question (conjectural).** Which dependency measurements certify the best reinforcement at a fixed output target and time horizon? See the [December audit, §§4–5](../../references/2026-12-literature-integration.md).
 
+## Which decision needs another supplier test?
+
+**[L] Literature.** [Gerbner et al., Theorem 1.5](https://arxiv.org/abs/2411.19833) treat the same membership oracle with a known number of minimal successes. [Kobayashi, Kurita and Wasa](https://arxiv.org/abs/2610.11473v2) and [Elbassioni, Gajjala and Ray, Theorem 1.1](https://arxiv.org/html/2612.11633v2) report conditional lower and constructive upper bounds respectively for explicit monotone duality testing. Both are recent preprints. Count oracle calls in Proposition 7 separately from the work of locating an unresolved set. The unrestricted certificate in Theorem 6 need not be necessary with extra structural information.
+
+**[D] Elementary derivation.** The success probability of each protection is monotone in the predicate. A difference of two probabilities can have coefficients of either sign. Checking the lower and upper predicates alone can therefore miss a better rival. With one priced full bundle as in [R-005](../R-005-production-clutter-geometry/README.md), fixed action laws and exact binary tests, maximize each difference by maximum closure on the inclusion order. This reduction is classical. Its explicit graph can be exponential.
+
+**[V] Verified computation.** The [three-supplier comparison](../../references/supplier-decision.md) gives the reduction, a counterexample, and fixed and adaptive test counts. At target 1 the decision costs four or two tests depending on the specified outage law. The predicate costs six. **[C]** Which savings remain at higher targets or when the joint shock law must also be learned? See the [review](../../references/2024-2026-prior-art.md) for the component-importance and elicitation precedents.
+
 ## Background and provenance
 
 - Edmonds, J., and Fulkerson, D. R. (1970). *Bottleneck Extrema*. Journal of Combinatorial Theory 8(3), 299–306. [DOI](https://doi.org/10.1016/S0021-9800(70)80083-7). Classical blocker duality.
