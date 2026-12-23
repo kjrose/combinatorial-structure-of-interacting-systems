@@ -164,6 +164,12 @@ This is a small explicit obstruction, not a claim that the time-reversal diverge
 
 The point is to preserve the exact information-theoretic interpretation without conflating entropy, free energy, dissipative dynamics and realised economic throughput. As in R-001, this is a model-based positive result, with further questions at its boundary.
 
+## What can a sensor establish?
+
+**Literature results.** [Calvert (2026)](https://doi.org/10.1103/4tf9-n1zn) gives a dense random model with nearly Boltzmann occupations and substantial steady dissipation. [Raux, Maier and Seifert (2026)](https://doi.org/10.1103/h28h-g7g7), (30) in the preprint, bound a stationary rate from asymmetric lagged correlations. [Gu (2026)](https://arxiv.org/abs/2609.39205v2), (1)–(6), recovers boundary and excursion laws under source–target closure. [Dobrynin and Stroujkova (2026)](https://arxiv.org/abs/2611.24898v1), (5)–(7), give a reversible binary record excluding every equilibrium realization in their finite-state, even-variable class.
+
+**Elementary derivation.** These observation models differ. Even a complete visible path law permits an independent hidden dissipative cycle if the model class allows it. A visible reversal divergence can then be zero while the microscopic one is unbounded above. Any physical reading must specify the clock, reservoirs and reversal. The [December audit, §6](../../references/2026-12-literature-integration.md) separates this obstruction from the correlation free-energy identity.
+
 ## Background and provenance
 
 Parrondo, J. M. R., Horowitz, J. M., and Sagawa, T. (2015), *Thermodynamics of Information*, Nature Physics 11, 131–139, [DOI](https://doi.org/10.1038/nphys3230), reviews the free-energy and measurement relationships behind these benchmarks. The finite Gibbs identity, additivity and conditional-information formulas are established results. The elementary interaction and Markov-flow comparisons delimit the interpretation in this programme; they are not claims of novelty before further literature review.
