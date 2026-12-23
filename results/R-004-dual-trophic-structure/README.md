@@ -113,6 +113,14 @@ No empirical calculation has yet been executed for this prospectus.
 
 The next paper will develop mathematical foundations and structural change in the candidate dual trophic vectors, with explicit hypotheses, proofs and prior-art comparisons. A separate empirical note should document a successful or unsuccessful replication of the author's historical recollection. A short background course note on Leontief systems, nonnegative matrices and spectral theory would accompany these results; the general information refresher is [CN-002](../../course-notes/CN-002-entropy-and-information/README.md).
 
+## Horizon-specific exposure
+
+**Literature result.** [Ho, Lashkari and Sarte (2026)](https://doi.org/10.21144/wp26-11), Theorem 1, Corollaries 2–3 and (29)–(37), separate contemporaneous Domar exposure from propagation through capital services. Their intermediate-input inverse and investment shares enter different parts of the transition. [Luo, Tsang and Yang (2026)](https://arxiv.org/abs/2609.29905v1), Proposition 5 and Appendix F.3, distinguish conditional next-round identification from a sufficient common invariant subspace for all rounds.
+
+**Elementary derivation.** This note's supplier-row requirements and the papers' propagation operators have different conventions. Fix the accounting boundary and normalize by the correct gross outputs before transposing. Static row sums alone do not supply capital allocation or adjustment speeds.
+
+**Research question (conjectural).** Over systems matching observed current transactions, which investment releases identify the response at horizon $h$ to a specified productivity innovation? See the [December audit, §5](../../references/2026-12-literature-integration.md) for a separating example and the possible cancellation of aggregate effects.
+
 ## Starting references
 
 - United Nations, *Handbook on Supply and Use Tables and Input-Output Tables with Extensions and Applications*, Chapter 20, section L. [Handbook](https://digitallibrary.un.org/record/3899713). Classical backward and forward linkage distinctions.
