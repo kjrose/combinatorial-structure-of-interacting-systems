@@ -160,6 +160,14 @@ Run [check.py](check.py) with Python 3. It uses only the standard library. Twelv
 
 Build the manuscript with `latexmk -pdf NR-001.tex` (or run `pdflatex NR-001.tex` twice).
 
+## What a deletion study can test
+
+**Empirical finding.** [Ståhl et al. (2025)](https://doi.org/10.1111/oik.11139), Fig. 5 and supporting analyses, report mostly negative associations between relative ascendency and the fraction of primary removals needed for half loss in Gulf of Riga webs under descending degree or strength. The weighted all-input-loss case showed little association, as did random and ascending orders. [Canning and Death (2018)](https://doi.org/10.1007/s11284-018-1585-1) found stronger predictive value under random deletions in other qualitative webs.
+
+**Elementary derivation.** A within-ensemble association cannot contradict the single-removal counterexample. Multiple primary removals, secondary loss thresholds, and changing degree order to strength order all change the response experiment. Relative ascendency also divides AMI by joint endpoint entropy.
+
+**Proposed experiment.** Replay the archived orders, then hold the intended order and protected species fixed across weights. Report half loss separately from the final fraction lost after one seed. See the [December audit, §3](../../references/2026-12-literature-integration.md) for source discrepancies and the held-out test.
+
 ## Background and provenance
 
 - [R. E. Ulanowicz, Information Theory in Ecology](https://people.clas.ufl.edu/ulan/files/INFOECOL.pdf) provides ecological background for flow information and ascendency.
