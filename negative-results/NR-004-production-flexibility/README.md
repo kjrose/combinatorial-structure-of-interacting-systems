@@ -204,6 +204,14 @@ The clutter at one target records attainable/not attainable, not the entire prod
 
 **Combinatorial learning and optimisation.** At a fixed target and capacity profile, a successful/unsuccessful production experiment is a membership query to an upward-closed family of supplier sets. For an unrestricted such family, middle-layer sets can be assigned feasible or infeasible independently: declare every smaller set infeasible and every larger set feasible. If the middle layer has size $\binom{n}{\lfloor n/2\rfloor}$, exact learning under Boolean membership queries needs at least that many queries in the worst case, since an unqueried middle-layer set could have either answer. This elementary bound concerns the unrestricted class, not the much smaller class compatible with particular production observations. The substantive question is whether price-derived envelope restrictions, small minimal recipes, or structured overlap make identification tractable, and which capacity or output-value queries can outperform Boolean tests. This is a precise learning problem about the missing feasible structure; a prior-art review of monotone Boolean learning and hypergraph reconstruction remains necessary.
 
+## What calibration adds
+
+**Literature result.** [Nakano and Nishimura (2026)](https://arxiv.org/abs/2609.15452v5), (1)–(7), condition on a nesting order and use baseline cost shares, then fit substitution elasticities to time-varying prices and accounting totals with regularization. This is direct economic precedent for separating the two information sets.
+
+**Elementary derivation.** At equal prices, the normalized equal-weight two-input CES family shares the same baseline optimum. Its Leontief and linear limits recover the two extreme technologies above. The linear limit admits ties. A fitted finite elasticity and the unrestricted bounds here answer different questions.
+
+**Proposed experiment.** Profile output after a supplier loss over all near-optimal calibrations. Report variation from data fit separately from variation suppressed by the penalty. First check whether the aggregate residual vanishes by adding up. See the [December audit, §4](../../references/2026-12-literature-integration.md).
+
 ## Reproduction and prior work
 
 Run `python3 check.py` to verify the single-observation examples and finite-observation envelopes, and to enumerate threshold clutters and minimal failure sets in a small instance. The executable checks support the examples; the propositions are established by the proofs above. The finite linear programme is written explicitly; the check uses exact rational arithmetic and vertex enumeration on small rational instances, not an efficient general-purpose solver.
