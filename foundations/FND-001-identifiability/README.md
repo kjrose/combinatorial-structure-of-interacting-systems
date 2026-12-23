@@ -197,6 +197,12 @@ The first three pairs or families establish obstructions to particular observati
 
 The particular fields and questions should be introduced only when they yield concrete mathematical problems; no general novelty claim is made here.
 
+## Partial identification and decisions
+
+**Literature result.** [Luo, Tsang and Yang (2026)](https://arxiv.org/abs/2609.29905v1), Lemmas 1–2 and Proposition 1, specialize partial identification to production releases $Af=y$, $f\ge0$. Restrict to the union $E$ of coordinates positive in some compatible table. Then $c^\top f$ is identified precisely when $c_E$ lies in the row space of $A_E$. Their Proposition 5 also treats the next propagation round conditional on observing the preceding response. These are prior results for this programme.
+
+**Elementary derivation.** The width $w(y)$ concerns one target. For a finite menu with utility $V$, action $a$ is optimal throughout the fibre precisely when every difference $V(b,F)-V(a,F)$ has nonpositive supremum there. This allows ties and positive widths of individual payoffs. Compare both actions on the same system. A common optimum can therefore be cheaper to certify than a table. Conversely, with fixed margins, exact AMI on a convex fibre of normalized tables requires a singleton. See the [December audit, §§1–2](../../references/2026-12-literature-integration.md) for the proof, boundary cases and measurement problem.
+
 ## Background and provenance
 
 Run `python3 check.py` for small exact-arithmetic checks of the fibre, midpoint, refinement and noisy-data examples. These are illustrations; the propositions follow from the proofs.
