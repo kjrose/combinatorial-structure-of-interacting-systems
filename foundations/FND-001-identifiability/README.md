@@ -203,6 +203,12 @@ The particular fields and questions should be introduced only when they yield co
 
 **Elementary derivation.** The width $w(y)$ concerns one target. For a finite menu with utility $V$, action $a$ is optimal throughout the fibre precisely when every difference $V(b,F)-V(a,F)$ has nonpositive supremum there. This allows ties and positive widths of individual payoffs. Compare both actions on the same system. A common optimum can therefore be cheaper to certify than a table. Conversely, with fixed margins, exact AMI on a convex fibre of normalized tables requires a singleton. See the [December audit, §§1–2](../../references/2026-12-literature-integration.md) for the proof, boundary cases and measurement problem.
 
+## How to test a decision certificate
+
+**[L] Literature.** [Javdani et al., Theorem 1](https://proceedings.mlr.press/v33/javdani14.pdf) address overlapping decision regions. [Jin et al., Theorem 1](https://arxiv.org/abs/2404.05900) address costly information revelation followed by recourse. The [comparison review](../../references/2024-2026-prior-art.md) distinguishes their objectives, partial identification and functional observability.
+
+**[D] Elementary derivation.** Intersect the sets of optimal actions across compatible systems. Two disjoint sets disprove a common optimum, but pairwise intersections alone do not prove one. With a finite action menu and no common optimum, one witness excluding each action suffices. Compare the cost of removing such conflicts with the cost of learning a scalar or recovering the system. **[V]** The [supplier example](../../references/supplier-decision.md) exhibits a three-way conflict, a decision that needs fewer observations than full recovery and a missing shock measurement that no viability test replaces.
+
 ## Background and provenance
 
 Run `python3 check.py` for small exact-arithmetic checks of the fibre, midpoint, refinement and noisy-data examples. These are illustrations; the propositions follow from the proofs.
