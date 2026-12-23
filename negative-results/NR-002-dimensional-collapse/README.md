@@ -263,6 +263,14 @@ The intent is not to discard information theory, but to determine precisely whic
 
 Run [check.py](check.py) with Python 3. The script uses only the standard library and computes the measures, verifies the exact rational matrix ranks, and counts the components of the strong-flow bipartite graphs. Build the manuscript with `latexmk -pdf NR-002.tex` or two runs of `pdflatex NR-002.tex`.
 
+## Level sets and reconstruction
+
+**Elementary derivation.** On a fixed-margin segment of probability tables the second derivative of AMI in nats is $\sum_{D_{ij}\ne0}D_{ij}^2/P_{ij}(t)>0$ for nonzero direction $D$ at interior times. Thus a curved level set as in Proposition 2 can contain distinct tables but no nontrivial straight segment. An exact convex observation fibre determines AMI only when it determines the normalized table.
+
+**Literature result and scope.** [Kovačević, Stanojević and Šenk (2015)](https://doi.org/10.1016/j.ic.2015.04.003) treat joint-law entropy extrema for couplings. [Devetak and Mandel (2026)](https://arxiv.org/abs/2603.21895v1), Lemma 3.3, give the unrestricted sector-pair completion.
+
+**Elementary derivation.** With compatible block totals and no forbidden cells, that completion sets firm AMI exactly to block AMI. The excess in any compatible table is its KL divergence to the completion. Post-hoc diagonal deletion can break the margins. See the [December audit, §2](../../references/2026-12-literature-integration.md) for the proof and the distinction from a distribution on networks.
+
 ## Background and provenance
 
 - R. E. Ulanowicz, S. J. Goerner, B. Lietaer and R. Gomez (2009). [Quantifying sustainability: Resilience, efficiency and the return of information theory.](https://doi.org/10.1016/j.ecocom.2008.10.005) *Ecological Complexity* 6(1), 27–36.
