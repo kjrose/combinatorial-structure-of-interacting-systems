@@ -93,6 +93,12 @@ For complete unpriced values $v(S)$ at all survivor sets, with $v(\varnothing)=0
 
 Shapley and Shubik, [On Market Games](https://doi.org/10.1016/0022-0531(69)90008-8), Journal of Economic Theory 1 (1969), 9–25, §§4.1–4.2, give the direct market and cover construction. The packing principle is classical. The purpose here is to combine partial target observations, strict failures and priced data in the notation of NR-004 and R-003. Priority for this formulation remains to be assessed against work on partial games and nonparametric production.
 
+## Prior art and a decision benchmark
+
+**[L] Literature.** [Černý, Proposition 3](https://kam.mff.cuni.cz/~cerny/data/papers/positivity-revisited.pdf) treats extensions with nonnegative dividends. [Úradník et al., §§3–4](https://arxiv.org/abs/2402.01930) select coalition disclosures for an allocation gap under superadditivity. [Youmbi Fotso, M’boueke and Pongou, Theorem 1](https://samsonmboueke.com/files/productivity_analysis.pdf) study a common concave technology with productivity shifters. These comparisons narrow the scope of any claim about partial observations.
+
+**[D] Elementary derivation.** With singleton values zero, the pair example above has triple dividend 150 − 3 × 100 = −150 even though it passes the packing test. Positivity would therefore impose a stronger requirement here. The [worked decision example](../../references/supplier-decision.md) uses the single-target price test separately at each output. It makes no joint feasibility inference from those separate checks. **[C]** Which simultaneous tests remain decisive when date-specific productivity changes are allowed? See the [comparison review](../../references/2024-2026-prior-art.md).
+
 ## Questions for further work
 
 - Given only the minimal success lists, can we find a violated failure inequality without generating every maximal failure?
