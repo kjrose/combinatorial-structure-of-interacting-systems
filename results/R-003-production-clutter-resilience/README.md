@@ -248,6 +248,14 @@ Several questions remain inside the programme:
 
 These questions are research directions arising from the model, not claims that the wider literature has left them unsolved.
 
+## Shared causes of supplier failures
+
+**Elementary derivation.** Let $D_i$ be the set of primitive resources all required for supplier $i$ to operate. Replace each minimal recipe $S$ by $\bigcup_{i\in S}D_i$ and minimize by inclusion. This gives exactly the successful resource clutter, since a recipe works iff every resource in its union survives. Its blocker gives minimal resource failures. Two disjoint supplier alternatives can now share a singleton cut. Theorem 2 still applies at the chosen level with the induced joint law.
+
+**Literature result.** [Ang, Iancu and Swinney (2017)](https://doi.org/10.1287/mnsc.2016.2471) model overlapping suppliers. [Sanabria (2026)](https://arxiv.org/abs/2607.17491v4), Theorem 3, shows how equal-length walks carrying a common innovation create variance cross terms. That calculation concerns linear stochastic propagation. It gives no independence assumption for binary recipe events.
+
+**Research question (conjectural).** Which dependency measurements certify the best reinforcement at a fixed output target and time horizon? See the [December audit, §§4–5](../../references/2026-12-literature-integration.md).
+
 ## Background and provenance
 
 - Edmonds, J., and Fulkerson, D. R. (1970). *Bottleneck Extrema*. Journal of Combinatorial Theory 8(3), 299–306. [DOI](https://doi.org/10.1016/S0021-9800(70)80083-7). Classical blocker duality.
