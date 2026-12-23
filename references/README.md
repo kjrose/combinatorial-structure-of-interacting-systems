@@ -9,6 +9,9 @@ Literature should be cited in the note that uses it. This index collects shared 
 
 - [December 2026 · What can a flow table decide?](2026-12-literature-integration.md) compares partial identification, reconstruction, deletion experiments, substitution, capital dynamics and hidden dissipation. Includes a source-by-source audit and [finite checks](dec-2026-checks.py).
 
+- [2024–26 prior-art review](2024-2026-prior-art.md) maps 41 sources to the claims they narrow, proposed tests and remaining gaps. Includes the [search record](2024-2026-searches.md).
+- [Which supplier should we protect?](supplier-decision.md) compares decision costs with full viability recovery under independent and shared shocks. Run the [exhaustive and minimum-cut checks](decision-checks.py) with `python3 references/decision-checks.py`.
+
 ## Research provenance
 
 The programme builds from Kelly J. Rose's earlier mathematical research and recent AI-assisted exploratory reports. Their arguments are being distilled into individually reviewable notes. The original reports and thesis are not included here; their bibliographic information can be added after review.
